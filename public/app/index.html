@@ -406,6 +406,38 @@ textarea:focus-visible,input[type=date]:focus-visible{outline:3px solid var(--ac
 .dic.dc{background:#FFFBF0}.dic.dc i:nth-child(1){background:#D4A93C}
 .ocard .dlist{gap:4px}
 .ocard .drow{background:none;box-shadow:none;padding:10px 0}
+
+/* 完成頁票券（與 APP 一致：深藍標題列＋金色打勾） */
+.sticket{background:#FFFFFF;border-radius:24px;box-shadow:0 1px 2px rgba(11,31,58,.06),0 16px 32px -22px rgba(11,31,58,.35),0 0 0 1px var(--rule);overflow:hidden;color:#0B1F3A;text-align:left}
+.sticket.one{max-width:640px;margin-top:20px}
+.sticket .tk-head{background:#0B1F3A;padding:18px 22px;display:flex;align-items:center;gap:14px;color:#FFFFFF}
+.sticket .okc{width:46px;height:46px;border-radius:50%;background:#D4A93C;display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0}
+.sticket .tkt{margin:0;font-size:22px;line-height:1.3;color:#FFFFFF;font-weight:700;letter-spacing:0}
+.sticket .tk-sub{margin:2px 0 0;font-size:13px;color:#B7C3D4}
+.sticket .st-qr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 22px 0}
+.sticket .o-qr{align-self:center;box-shadow:none;padding:0;border-radius:0}
+.sticket .o-qr img{width:200px;height:200px}
+.sticket .tk-qrhint{margin:0;font-size:13px;color:#5B6B82;text-align:center}
+.sticket .tk-notch{position:relative;height:24px;margin:16px 0 0}
+.sticket .tk-notch::before,.sticket .tk-notch::after{content:"";position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:var(--alt);box-shadow:inset 0 0 0 1px var(--rule)}
+.sticket .tk-notch::before{left:-12px}.sticket .tk-notch::after{right:-12px}
+.sticket .tk-notch span{position:absolute;left:22px;right:22px;top:11px;border-top:2px dashed #CBD5E1}
+.sticket .tk-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 22px 10px}
+.sticket .tk-k{margin:0;font-size:12px;letter-spacing:.16em;color:#5B6B82;font-weight:700}
+.sticket .ocode{color:#0B1F3A;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(22px,6.4vw,30px);white-space:nowrap;letter-spacing:.04em;margin:4px 0 0!important}
+.sticket .ocode.off{color:#5B6B82}
+.sticket .tkbadge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#0B1F3A;background:rgba(212,169,60,.2);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.sticket .tkbadge.warn{color:#8A4B00;background:#FFF1E0}
+.sticket .st-note{margin:0;padding:0 22px 14px;font-size:13px;color:#5B6B82;line-height:1.5}
+.sticket .st-act{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 22px}
+.sticket .st-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.sticket .st-k{margin:0;font-size:12px;letter-spacing:.16em;color:#B8892A;font-weight:700}
+.sticket .ndr,.ticket .ndr{display:flex;gap:12px;align-items:baseline;text-align:left}
+.sticket .ndc,.ticket .ndc{font-family:Inter,-apple-system,sans-serif;font-weight:800;font-size:28px;line-height:1;color:#0B1F3A;min-width:2.4em}
+.sticket .ndr b,.ticket .ndr b{display:block;font-weight:600;color:#0B1F3A}
+.sticket .ndr small,.ticket .ndr small{display:block;color:#5B6B82;font-size:13px;margin-top:2px}
+.ticket .qrblock.ndl{align-items:stretch;padding:18px 22px 22px;gap:12px}
+.tks{display:block}
 @media (max-width:560px){ .ocard .drow{flex-wrap:wrap;align-items:flex-start} .ocard .drow .dact{flex-basis:100%;padding-left:46px;margin-top:2px} }
 
 .ocard{background:var(--tile);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -832,6 +864,23 @@ input.codein{font-size:30px;font-weight:700;letter-spacing:.12em;text-align:cent
 .camwrap video{width:100%;border-radius:16px;background:#000;margin-bottom:10px}
 .pinsheet{padding:24px;max-width:400px}.pinsheet h2{margin:0 0 4px;font-size:24px}.pinsheet input{font-size:28px;letter-spacing:.4em;text-align:center}
 .docsheet{width:min(860px,100%);max-height:92vh}.docsheet .cpl{padding:12px;background:#F2F2F7}
+/* 文件預覽：全螢幕、分頁切換、符合寬度／原尺寸 */
+.docov .pvsheet{width:min(860px,100%);height:92vh;max-height:none}
+.pvhd{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) minmax(64px,auto);align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--rule)}
+.pvhd .link{min-height:44px;font-weight:600}
+.pvhd [data-pdf]{justify-self:end}
+.pvt{text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvtabs{display:flex;margin:10px 14px 0;align-self:flex-start;max-width:calc(100% - 28px);overflow-x:auto;flex-wrap:nowrap}
+.pvtabs button{white-space:nowrap}
+.pvbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;font-size:13px;color:var(--ink2)}
+.pvz{appearance:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--alt);border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer}
+.pvl{flex:1;min-height:0;overflow:auto;background:#F2F2F7;padding:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pvl.big .pwrap{width:794px;max-width:none;height:auto!important;margin:0}
+.pvl.big .pwrap > .paper{transform:none!important}
+.drow.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .12s ease}
+.drow.tap:active{transform:scale(.985);background:var(--alt)}
+@media (max-width:640px){ .docov .pvsheet{height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);width:100%} }
+
 .appmain .ans{margin-top:18px}.appmain .ans summary{cursor:pointer;color:var(--accent);font-size:15px}
 
 /* ===== 封面 ===== */
@@ -5084,16 +5133,44 @@ async function saveFile(btn, filename, makeBlob){
 const qrBlob = p => new Promise(res => { const q = qrMake(qrText(p)); qrCanvas(q, 8).toBlob(res, 'image/png'); });
 
 /* ---------- v4: customer output ---------- */
+/* 完成頁票券：深藍標題列＋金色打勾（APP 與成品網站共用） */
+const OKC_SVG = '<svg width="26" height="20" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.5 7.5l5 5 10-11" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+function tkHead(title, sub, tag){ tag = tag || 'h2'; return '<div class="tk-head"><span class="okc">' + OKC_SVG + '</span><div><' + tag + ' class="hq tkt">' + esc(title) + '</' + tag + '>' + (sub ? '<p class="tk-sub">' + subHtml(sub) + '</p>' : '') + '</div></div>'; }
+const subHtml = t => String(t).split('｜').map(x => '<span class="tks">' + esc(x) + '</span>').join('');
+const bankOf = f => { const b = f && f.bank; return b && TWBN[b] ? TWBN[b][1] : ''; };
+/* 標題列小字：銀行名＋文件張數 */
+function tkSubB(b){
+  const n = b.parts.length, bk = bankOf(b.f);
+  if(b.d === 'in') return (bk ? bk + '｜' : '') + '外匯收支或交易申報書' + (n > 1 ? '（分 ' + n + ' 筆申報）' : '');
+  return (bk || '臺灣銀行') + '｜申請書 ' + n + ' 張' + (b.nd ? '、申報書 1 張' : '');
+}
+function tkSubP(docs){
+  const p = docs[0] || {}, bk = bankOf(p.f);
+  if(p.d === 'in') return (bk ? bk + '｜' : '') + '外匯收支或交易申報書（結售）';
+  return (bk || '臺灣銀行') + '｜申請書 1 張' + (docs.some(q => q.t === 'D') ? '、申報書 1 張' : '');
+}
+/* 打勾動畫：不看「減少動態效果」設定，一律播放 */
+function tkAnim(root){
+  try{
+    const c = root.querySelector('.tk-head .okc'); if(!c || !c.animate) return;
+    c.animate([{transform:'scale(.3)', opacity:0}, {transform:'scale(1.12)', opacity:1, offset:.6}, {transform:'scale(1)', opacity:1}], {duration:560, easing:'cubic-bezier(.2,.8,.3,1.2)', fill:'backwards'});
+    const p = c.querySelector('path');
+    if(p && p.getTotalLength){ const L = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = L; p.animate([{strokeDashoffset:L}, {strokeDashoffset:0}], {duration:380, delay:300, easing:'ease-out', fill:'backwards'}); }
+    root.querySelectorAll('.tk-head .tkt, .tk-head .tk-sub, .st-qr, .st-body, .tk-foot').forEach((n, i) => n.animate([{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}], {duration:420, delay:280 + i * 70, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards'}));
+  }catch(e){}
+}
+const tkOnce = o => { if(o && !o.anim){ o.anim = 1; tkAnim(view); } };
 function custNoDoc(){
   const o = cust.out, code = o.dc || '';
   if(o.multi) return custNoDocMulti();
-  view.innerHTML = '<div class="panel"><p class="step">匯入款資料已完成</p><h2 class="q">本筆匯入款不需簽署文件</h2>' +
-    '<div class="sum"><div><p class="small">匯款分類（匯入）</p><p class="sum-code"><span class="code">' + esc(code || '待確認') + '</span> ' + esc(code ? codeName(code, 'in') : '由行員確認') + '</p></div></div>' +
+  view.innerHTML = '<div class="panel"><div class="sticket one">' + tkHead('匯入款資料已完成', '本筆不需簽署文件') +
+    '<div class="st-body"><p class="st-k">匯入匯款分類</p><div class="ndr"><span class="ndc">' + esc(code || '待確認') + '</span><span><b>' + esc(code ? codeName(code, 'in') : '由行員確認') + '</b></span></div></div></div>' +
     '<p>行員會以電話向你確認交易事實與入戶帳號，你可以直接告知上面的分類。未結售為新臺幣，或結售未達新臺幣 50 萬元，且分類不是 310 的匯入款，不需填寫外匯收支或交易申報書。</p>' +
     '<div class="callout">' + IN_NOTE + '</div>' +
     '<div class="row"><button class="link" id="again">再申報一筆</button><button class="link" id="edit">修改匯入款資料</button></div></div>';
   view.querySelector('#again').addEventListener('click', resetCust);
   view.querySelector('#edit').addEventListener('click', () => { cust.stage = 'form'; renderCustomer(); });
+  tkOnce(cust.out);
 }
 /* 完成頁文件清單：每一列是一張要簽的紙，PDF 放在該列右側 */
 const DOC_IC = d => '<span class="dic' + (d ? ' dc' : '') + '" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>';
@@ -5112,13 +5189,14 @@ function docRows(docs, act){
 function noDNote(f){ return '<p class="small" style="margin-top:12px">' + (f.pay === 'twd' ? '以新臺幣結匯合計未達新臺幣 50 萬元，不需外匯收支或交易申報書。' : '未涉及新臺幣結匯，不需外匯收支或交易申報書。') + '</p>'; }
 function custNoDocMulti(){
   const o = cust.out, b = o.bundle, f = b.f;
-  view.innerHTML = '<div class="panel"><p class="step">匯入款資料已完成</p><h2 class="q">本筆匯入款分成 ' + b.parts.length + ' 筆申報，不需簽署文件</h2>' +
-    '<div class="sum"><div><p class="small">匯款分類（匯入，共 ' + b.parts.length + ' 種用途）</p>' + b.parts.map((x, i) => '<p class="sum-code"><span class="code">' + esc(x.dc || '待確認') + '</span> ' + esc(x.dc ? codeName(x.dc, 'in') : '由行員確認') + '　<span class="small">第 ' + (i + 1) + ' 筆｜' + esc(money(f.cur, x.amt)) + '</span></p>').join('') + '</div></div>' +
+  view.innerHTML = '<div class="panel"><div class="sticket one">' + tkHead('匯入款資料已完成', '本筆分成 ' + b.parts.length + ' 筆申報，不需簽署文件') +
+    '<div class="st-body"><p class="st-k">匯入匯款分類</p>' + b.parts.map((x, i) => '<div class="ndr"><span class="ndc">' + esc(x.dc || '待確認') + '</span><span><b>' + esc(x.dc ? codeName(x.dc, 'in') : '由行員確認') + '</b><small>第 ' + (i + 1) + ' 筆・' + esc(money(f.cur, x.amt)) + '</small></span></div>').join('') + '</div></div>' +
     '<p>行員會以電話向你確認交易事實與入戶帳號，你可以直接告知上面各筆的分類與金額。未結售為新臺幣，或結售合計未達新臺幣 50 萬元，且分類不是 310 的匯入款，不需填寫外匯收支或交易申報書。</p>' +
     '<div class="callout">' + IN_NOTE + '</div>' +
     '<div class="row"><button class="link" id="again">再申報一筆</button><button class="link" id="edit">修改匯入款資料</button></div></div>';
   view.querySelector('#again').addEventListener('click', resetCust);
   view.querySelector('#edit').addEventListener('click', () => { cust.stage = 'form'; renderCustomer(); });
+  tkOnce(cust.out);
 }
 function custOutMulti(){
   const o = cust.out, b = o.bundle, docs = o.docs, din = o.din, n = b.parts.length, f = b.f;
@@ -5126,12 +5204,14 @@ function custOutMulti(){
   const cur = docs.find(p => p.id === o.doc) || docs[0], hasD = docs.some(p => p.t === 'D');
   const qrP = docs[0];
   const one = n === 1;
-  const card = '<div class="ocard"><p class="o-kind">' + (one ? '預填代號（申請書與申報書共用）' : '預填代號（整筆共用）') + '</p>' +
-    '<div class="o-qr"><img src="' + qrUrl(qrP) + '" alt="整筆匯款的 QR Code"></div>' +
-    '<div><p class="small">預填代號</p><p class="ocode' + (o.ok ? '' : ' off') + '">' + fmtCode(b.c) + '</p><p class="small">' + (o.ok ? '有效至 ' + b.e.replace(/-/g, '/') + '（預計辦理日），行員帶入一次就會帶入' + (one ? '申請書與申報書' : '全部文件') + '，帶入後失效' : '此檢視無法寫入暫存資料，代號未啟用；臨櫃請出示 QR Code') + '</p></div>' +
-    '<div class="o-act">' + (DL ? '<button class="btn ghost" data-qr="1">下載 QR Code</button>' : '<p class="small">此檢視無法下載檔案，請截圖保存 QR Code。</p>') + '</div></div>';
+  const card = '<div class="sticket">' + tkHead('申請資料已產生', tkSubB(b)) +
+    '<div class="st-qr"><div class="o-qr"><img src="' + qrUrl(qrP) + '" alt="整筆匯款的 QR Code"></div><p class="tk-qrhint">按右鍵或長按 QR Code 可儲存圖片</p></div>' +
+    '<div class="tk-notch" aria-hidden="true"><span></span></div>' +
+    '<div class="tk-foot"><div><p class="tk-k">預填代號</p><p class="ocode' + (o.ok ? '' : ' off') + '">' + fmtCode(b.c) + '</p></div><span class="tkbadge' + (o.ok ? '' : ' warn') + '">' + (o.ok ? '有效至 ' + slash(b.e) : '請出示 QR') + '</span></div>' +
+    '<p class="st-note">' + (o.ok ? '行員帶入一次就會帶入' + (one ? '申請書與申報書' : '全部文件') + '，帶入後代號即失效' : '此檢視無法寫入暫存資料，代號未啟用；臨櫃請出示 QR Code') + '</p>' +
+    '<div class="st-act">' + (DL ? '<button class="btn ghost" data-qr="1">下載 QR Code</button>' : '<p class="small">此檢視無法下載檔案，請截圖保存 QR Code。</p>') + '</div></div>';
   const list = '<div class="ocard"><p class="o-kind">需要的文件</p>' + docRows(docs, p => (DL ? '<button class="dpdf" data-pdf="' + p.id + '">PDF</button>' : '') + '<button class="link" data-view="' + p.id + '">預覽</button>') + (hasD ? '' : noDNote(f)) + '</div>';
-  view.innerHTML = '<div class="panel"><p class="step">申請資料已完成</p><h2 class="q">臨櫃時出示 QR Code 或告知預填代號</h2>' +
+  view.innerHTML = '<div class="panel"><h2 class="q">臨櫃時出示 QR Code 或告知預填代號</h2>' +
     '<p>' + (one ? '這筆匯款需要匯出匯款申請書與外匯收支或交易申報書，兩份文件共用一個預填代號，行員帶入一次即可。' : '這筆' + (din ? '匯入款' : '匯款') + '包含 ' + n + ' 種用途，依實務分成 ' + n + ' ' + (din ? '筆申報' : '張申請書') + (hasD ? '，另附一張外匯收支或交易申報書' : '') + '。所有文件共用一個預填代號，行員帶入一次即可。') + '行員核對、填寫匯率後，請你親自簽章；誠實申報的責任在簽章時成立。</p>' +
     (hasD && din ? '<p class="small">' + IN_NOTE + '</p>' : '') +
     '<div class="outs2 one">' + card + list + '</div>' +
@@ -5149,6 +5229,7 @@ function custOutMulti(){
   view.querySelector('#again').addEventListener('click', resetCust);
   view.querySelector('#edit').addEventListener('click', () => { cust.stage = 'form'; renderCustomer(); });
   view.querySelector('#demoTel').addEventListener('click', async () => { await telFromText(qrText(qrP), '示範掃描 QR Code'); show('teller'); });
+  tkOnce(cust.out);
 }
 function custOut(){
   if(cust.out && cust.out.multi) return custOutMulti();
@@ -5156,13 +5237,15 @@ function custOut(){
   if(!docs.length) return custNoDoc();
   const name = docName;
   const ok = p => p.t === 'D' ? o.okD : o.okA;
-  const card = p => '<div class="ocard"><p class="o-kind">' + name(p) + '</p>' +
-    '<div class="o-qr"><img src="' + qrUrl(p) + '" alt="' + name(p) + '的 QR Code"></div>' +
-    '<div><p class="small">預填代號</p><p class="ocode' + (ok(p) ? '' : ' off') + '">' + fmtCode(p.c) + '</p><p class="small">' + (ok(p) ? '有效至 ' + p.e.replace(/-/g, '/') + '（預計辦理日），行員帶入後失效' : '此檢視無法寫入暫存資料，代號未啟用；臨櫃請出示 QR Code') + '</p></div>' +
-    '<div class="o-act">' + (DL ? '<button class="btn ghost" data-qr="' + p.t + '">下載 QR Code</button>' : '<p class="small">此檢視無法下載檔案，請截圖保存 QR Code。</p>') + '</div></div>';
+  const card = p => '<div class="sticket">' + tkHead('申請資料已產生', tkSubP(docs)) +
+    '<div class="st-qr"><div class="o-qr"><img src="' + qrUrl(p) + '" alt="' + name(p) + '的 QR Code"></div><p class="tk-qrhint">按右鍵或長按 QR Code 可儲存圖片</p></div>' +
+    '<div class="tk-notch" aria-hidden="true"><span></span></div>' +
+    '<div class="tk-foot"><div><p class="tk-k">預填代號</p><p class="ocode' + (ok(p) ? '' : ' off') + '">' + fmtCode(p.c) + '</p></div><span class="tkbadge' + (ok(p) ? '' : ' warn') + '">' + (ok(p) ? '有效至 ' + slash(p.e) : '請出示 QR') + '</span></div>' +
+    '<p class="st-note">' + (ok(p) ? '行員帶入後代號即失效' : '此檢視無法寫入暫存資料，代號未啟用；臨櫃請出示 QR Code') + '</p>' +
+    '<div class="st-act">' + (DL ? '<button class="btn ghost" data-qr="' + p.t + '">下載 QR Code</button>' : '<p class="small">此檢視無法下載檔案，請截圖保存 QR Code。</p>') + '</div></div>';
   const list = '<div class="ocard"><p class="o-kind">需要的文件</p>' + docRows(docs, p => (DL ? '<button class="dpdf" data-pdf="' + p.t + '">PDF</button>' : '') + '<button class="link" data-view="' + p.t + '">預覽</button>') + (o.pD || o.din ? '' : noDNote(o.pA.f)) + '</div>';
   const cur = docs.find(p => p.t === o.doc) || docs[0];
-  view.innerHTML = '<div class="panel"><p class="step">申請資料已完成</p><h2 class="q">臨櫃時出示 QR Code 或告知預填代號</h2>' +
+  view.innerHTML = '<div class="panel"><h2 class="q">臨櫃時出示 QR Code 或告知預填代號</h2>' +
     '<p>行員帶入後只需核對資料、填寫匯率，並請你親自簽章；誠實申報的責任在簽章時成立。' + (o.pD ? (o.pD.d === 'in' ? '因為' + inWhy(o.pD) + '，系統產生了外匯收支或交易申報書（結售外匯專用）。</p><p class="small">' + IN_NOTE : '因為以新臺幣結購且金額達新臺幣 50 萬元，系統一併產生了外匯收支或交易申報書。') : '') + '</p>' +
     '<div class="outs2 one">' + docs.map(card).join('') + list + '</div>' +
     '<p class="small" style="margin-top:20px">示範版的 QR Code 以明碼編入申請資料，正式導入應改為加密內容，或只放伺服器端代號。作答紀錄已附在 QR Code 中，可作為日後依申報辦法第13條申請更正時的參考。</p>' +
@@ -5180,6 +5263,7 @@ function custOut(){
   view.querySelector('#again').addEventListener('click', resetCust);
   view.querySelector('#edit').addEventListener('click', () => { cust.stage = 'form'; renderCustomer(); });
   view.querySelector('#demoTel').addEventListener('click', async () => { for(const p of docs) await telFromText(qrText(p), '示範掃描 QR Code'); show('teller'); });
+  tkOnce(cust.out);
 }
 
 /* ---------- v4: teller ---------- */
@@ -5712,7 +5796,7 @@ function custOut(){
   appBackFn = () => { appPage = 0; cust.stage = 'form'; renderCustomer(); };
   bar('修改資料', '完成');
   view.innerHTML = '<div class="done">' +
-    '<div class="ticket"><div class="tk-head"><span class="okc"><svg width="26" height="20" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.5 7.5l5 5 10-11" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h1 class="hq">申請資料已產生</h1><p class="tk-sub">' + esc(docName(cur)) + '</p></div></div>' +
+    '<div class="ticket"><div class="tk-head"><span class="okc"><svg width="26" height="20" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.5 7.5l5 5 10-11" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h1 class="hq">申請資料已產生</h1><p class="tk-sub">' + subHtml(tkSubP(docs)) + '</p></div></div>' +
       '<div class="qrblock"><div class="bigqr"><img src="' + qrUrl(cur) + '" alt="' + esc(docName(cur)) + '的 QR Code"></div><p class="tk-qrhint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10.5a2 2 0 0 1 4 0V13M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.5 16.6a2 2 0 0 1 3-2.6L9 15.5"/></svg>長按 QR Code 可儲存圖片</p>' +
       (docs.length > 1 ? '<div class="seg segc" role="tablist">' + docs.map(p => '<button role="tab" data-doc="' + p.t + '" aria-selected="' + (p.t === cur.t) + '">' + (p.t === 'D' ? '申報書' : '申請書') + '</button>').join('') + '</div>' : '') + '</div>' +
       '<div class="tk-notch" aria-hidden="true"><span></span></div>' +
@@ -5721,12 +5805,13 @@ function custOut(){
     (cur.d === 'in' ? '<div class="note1">因為' + inWhy(cur) + '，本筆須簽署外匯收支或交易申報書（結售外匯專用）。<br><span class="small">' + IN_NOTE + '</span></div>' : '') +
     '<p class="eyebrow" style="margin-top:24px">需要的文件</p>' + docRows(docs, p => '<button class="dpdf" data-pdf="' + p.t + '" aria-label="開啟' + esc(docRowInfo(p).name) + ' PDF">PDF</button>') +
     (o.pD || o.din ? '' : noDNote(o.pA.f)) +
-    '<p class="tk-pdfhint">' + (ON_CLAUDE ? '產生後會跳出下載確認。' : 'PDF 會在新分頁開啟，可用「分享 › 儲存到檔案」保存。') + '</p>' +
+    '<p class="tk-pdfhint">點文件可在 APP 內預覽。' + (ON_CLAUDE ? '按 PDF 會產生檔案並跳出下載確認。' : '按 PDF 會在新分頁開啟，可用「分享 › 儲存到檔案」保存。') + '</p>' +
     (ok ? '' : '<div class="acts"><button class="btn ghost" id="dRetry">重新暫存代號</button></div>') +
     '<div class="appnav"><button class="link" id="again">再申報一筆</button><button class="link" id="demoTel">示範：帶入行員端</button></div></div>';
   view.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => { o.doc = b.dataset.doc; custOut(); }));
   const pdfName = p => ({A:'FX-Application_' + ((p.f && p.f.bank) || 'bot') + '_', B:'FX-Inward_', D:'FX-Declaration_'})[p.t] + p.c + '.pdf';
   view.querySelectorAll('[data-pdf]').forEach(bt => bt.addEventListener('click', e => { const p = docs.find(q => q.t === bt.dataset.pdf); openPdf(e.currentTarget, p, pdfName(p)); }));
+  bindRows(docs, pdfName);
   view.querySelector('#again').addEventListener('click', () => { resetCust(); topY(); });
   const rt = view.querySelector('#dRetry'); if(rt) rt.addEventListener('click', async () => {
     rt.disabled = true; rt.textContent = '暫存中…';
@@ -5738,6 +5823,16 @@ function custOut(){
   view.querySelector('#demoTel').addEventListener('click', async () => { for(const p of docs) await telFromText(qrText(p), '示範掃描 QR Code'); appPin = true; show('teller'); });
 }
 
+/* 完成頁：點整列文件開啟預覽（PDF 按鈕維持下載） */
+function bindRows(docs, pdfName){
+  view.querySelectorAll('.dlist .drow').forEach((r, i) => {
+    const p = docs[i]; if(!p) return;
+    r.classList.add('tap'); r.setAttribute('role', 'button'); r.tabIndex = 0; r.setAttribute('aria-label', '預覽' + docRowInfo(p).name);
+    const go = e => { if(e.target.closest('.dpdf')) return; docSheet(docs, p, null, pdfName); };
+    r.addEventListener('click', go);
+    r.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(e); } });
+  });
+}
 /* APP：多種用途的完成頁（整筆一個 QR Code） */
 function appOutMulti(){
   const o = cust.out, b = o.bundle, docs = o.docs, din = o.din, n = b.parts.length, f = b.f;
@@ -5746,20 +5841,27 @@ function appOutMulti(){
   const one = n === 1;
   const list = '<div class="mlist">' + b.parts.map((x, i) => '<div class="mrow2"><span class="code">' + esc(x.dc || '待確認') + '</span><span>' + esc(x.dc ? codeName(x.dc, b.d) : '由行員確認') + '<br><small>' + (one ? '匯出匯款申請書' : '第 ' + (i + 1) + ' ' + (din ? '筆' : '張')) + '・' + esc(money(f.cur, x.amt)) + '</small></span></div>').join('') + (one && b.nd ? '<div class="mrow2"><span class="code">申報書</span><span>外匯收支或交易申報書<br><small>與申請書共用代號</small></span></div>' : '') + '</div>';
   if(!docs.length){
-    view.innerHTML = '<div class="done"><h1 class="hq">本筆匯入款分成 ' + n + ' 筆申報</h1><p class="hsub">不需簽署文件，行員會以電話確認。</p>' + list + '<div class="note1">' + IN_NOTE + '</div><div class="appnav"><button class="link" id="again">再申報一筆</button></div></div>';
+    view.innerHTML = '<div class="done"><div class="ticket">' + tkHead('匯入款資料已完成', '本筆分成 ' + n + ' 筆申報，不需簽署文件', 'h1') +
+      '<div class="qrblock ndl"><span class="cc-k">匯入匯款分類</span>' + b.parts.map((x, i) => '<div class="ndr"><span class="ndc">' + esc(x.dc || '待確認') + '</span><span><b>' + esc(x.dc ? codeName(x.dc, 'in') : '由行員確認') + '</b><small>第 ' + (i + 1) + ' 筆・' + esc(money(f.cur, x.amt)) + '</small></span></div>').join('') + '</div></div>' +
+      '<p class="hsub c tk-hint">行員會以電話向你確認交易事實與入戶帳號，接電話時直接告知上面各筆的分類與金額即可</p>' +
+      '<div class="note1">' + IN_NOTE + '</div><div class="appnav"><button class="link" id="again">再申報一筆</button></div></div>';
     view.querySelector('#again').addEventListener('click', () => { resetCust(); topY(); }); topY(); return;
   }
   const qrP = docs[0], ok = o.ok;
   view.innerHTML = '<div class="done">' +
-    '<div class="ticket"><div class="qrblock"><div class="bigqr"><img src="' + qrUrl(qrP) + '" alt="整筆匯款的 QR Code"></div><p class="tk-qrhint">' + (one ? '申請書與申報書共用：行員帶入一次就會帶入兩份文件' : '整筆共用：行員帶入一次就會帶入全部文件') + '</p></div>' +
+    '<div class="ticket">' + tkHead('申請資料已產生', tkSubB(b), 'h1') + '<div class="qrblock"><div class="bigqr"><img src="' + qrUrl(qrP) + '" alt="整筆匯款的 QR Code"></div><p class="tk-qrhint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10.5a2 2 0 0 1 4 0V13M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.5 16.6a2 2 0 0 1 3-2.6L9 15.5"/></svg>長按 QR Code 可儲存圖片</p></div>' +
       '<div class="tk-notch" aria-hidden="true"><span></span></div>' +
       '<div class="tk-foot"><div><p class="tk-k">預填代號</p><p class="bigcode' + (ok ? '' : ' off') + '">' + fmtCode(b.c) + '</p></div><span class="badge' + (ok ? '' : ' warn') + '">' + (ok ? '有效至 ' + slash(b.e) : '請出示 QR') + '</span></div></div>' +
+    '<p class="hsub c tk-hint">' + (ok ? '臨櫃出示 QR Code，或告知預填代號；行員帶入一次就會帶入' + (one ? '申請書與申報書' : '全部文件') + '，帶入後代號即失效' : '此檢視無法暫存代號，請臨櫃出示 QR Code') + '</p>' +
+    (din ? '<div class="note1">本筆須簽署外匯收支或交易申報書（結售外匯專用）。<br><span class="small">' + IN_NOTE + '</span></div>' : '') +
     '<p class="eyebrow" style="margin-top:24px">需要的文件</p>' + docRows(docs, p => '<button class="dpdf" data-pdf="' + p.id + '" aria-label="開啟' + esc(docRowInfo(p).name) + ' PDF">PDF</button>') +
     (b.nd || din ? '' : noDNote(f)) +
-    '<p class="tk-pdfhint">' + (ON_CLAUDE ? '產生後會跳出下載確認。' : 'PDF 會在新分頁開啟，可用「分享 › 儲存到檔案」保存。') + '</p>' +
+    '<p class="tk-pdfhint">點文件可在 APP 內預覽。' + (ON_CLAUDE ? '按 PDF 會產生檔案並跳出下載確認。' : '按 PDF 會在新分頁開啟，可用「分享 › 儲存到檔案」保存。') + '</p>' +
     '<div class="appnav"><button class="link" id="again">再申報一筆</button><button class="link" id="demoTel">示範：帶入行員端</button></div></div>';
   const byId = id => docs.find(p => p.id === id);
-  view.querySelectorAll('[data-pdf]').forEach(bt => bt.addEventListener('click', e => { const p = byId(bt.dataset.pdf); openPdf(e.currentTarget, p, (p.t === 'D' ? 'FX-Declaration_' : 'FX-Application_' + ((p.f && p.f.bank) || 'bot') + '_') + p.c + (p.of ? '_' + p.part : '') + '.pdf'); }));
+  const pdfNameM = p => (p.t === 'D' ? 'FX-Declaration_' : 'FX-Application_' + ((p.f && p.f.bank) || 'bot') + '_') + p.c + (p.of ? '_' + p.part : '') + '.pdf';
+  view.querySelectorAll('[data-pdf]').forEach(bt => bt.addEventListener('click', e => { const p = byId(bt.dataset.pdf); openPdf(e.currentTarget, p, pdfNameM(p)); }));
+  bindRows(docs, pdfNameM);
   view.querySelector('#again').addEventListener('click', () => { resetCust(); topY(); });
   view.querySelector('#demoTel').addEventListener('click', async () => { await telFromText(qrText(qrP), '示範掃描 QR Code'); appPin = true; show('teller'); });
   topY();
@@ -5783,7 +5885,7 @@ function openUrl(u){ const a = document.createElement('a'); a.href = u; a.target
 async function openPdf(btn, p, filename){
   const key = (p.id || p.t) + p.c;
   if(pdfUrls[key] && !ON_CLAUDE){ openUrl(pdfUrls[key]); return; }
-  const sh = btn.classList.contains('dpdf'), old = sh ? 'PDF' : '開啟 PDF'; btn.disabled = true; btn.textContent = sh ? '產生中…' : '產生 PDF 中…';
+  const sh = btn.classList.contains('dpdf'), old = btn.dataset.lbl || (sh ? 'PDF' : '開啟 PDF'); btn.disabled = true; btn.textContent = sh ? '產生中…' : '產生 PDF 中…';
   let w = null;
   if(!ON_CLAUDE){ try{ w = window.open('', '_blank'); if(w) w.document.write('<title>產生 PDF 中…</title><p style="font:17px -apple-system,PingFang TC,sans-serif;padding:32px;color:#0B1F3A">正在產生 PDF，請稍候…</p>'); }catch(e){ w = null; } }
   try{
@@ -5803,11 +5905,41 @@ async function openPdf(btn, p, filename){
   }
   btn.disabled = false; setTimeout(() => { btn.textContent = old; }, 2600);
 }
-function docSheet(p, tobj){
+/* 文件預覽：從下方滑上的全螢幕頁；多份文件以分頁切換；可切換符合寬度與原尺寸；客戶端可下載 PDF */
+function docSheet(docs, cur, tobj, pdfName){
+  if(!Array.isArray(docs)){ tobj = cur; cur = docs; docs = [docs]; }
+  docs = docs.filter(Boolean); if(!docs.length) return;
+  const idOf = p => p.id || p.t;
+  const tab = p => p.t === 'D' ? '申報書' : p.of ? '第 ' + p.part + ' 張申請書' : '申請書';
+  let at = docs.find(p => p === cur || idOf(p) === cur) || docs[0], big = false;
+  const pdfLbl = ON_CLAUDE ? '下載 PDF' : '開啟 PDF';
   const ov = document.createElement('div'); ov.className = 'cpov docov';
-  ov.innerHTML = '<div class="cpsheet docsheet" role="dialog" aria-modal="true" aria-label="' + esc(docName(p)) + '"><div class="cphd"><b>' + esc(docName(p)) + '</b><button class="link" data-x>關閉</button></div><div class="cpl"><div class="pwrap">' + paperOf(p, tobj) + '</div></div></div>';
-  document.body.appendChild(ov); fitPapers(ov);
-  ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('[data-x]')) ov.remove(); });
+  ov.innerHTML = '<div class="cpsheet docsheet pvsheet" role="dialog" aria-modal="true" aria-label="文件預覽">' +
+    '<div class="pvhd"><button class="link" data-x>關閉</button><b class="pvt"></b>' + (pdfName ? '<button class="link" data-pdf data-lbl="' + pdfLbl + '">' + pdfLbl + '</button>' : '<span></span>') + '</div>' +
+    (docs.length > 1 ? '<div class="seg segc pvtabs" role="tablist">' + docs.map(p => '<button role="tab" data-pv="' + esc(idOf(p)) + '">' + esc(tab(p)) + '</button>').join('') + '</div>' : '') +
+    '<div class="pvbar"><span class="pvhint"></span><button class="pvz" data-z></button></div>' +
+    '<div class="cpl pvl"><div class="pwrap"></div></div></div>';
+  const box = ov.querySelector('.pvl'), wrap = ov.querySelector('.pwrap');
+  const draw = () => {
+    ov.querySelector('.pvt').textContent = docName(at);
+    ov.querySelectorAll('[data-pv]').forEach(b => b.setAttribute('aria-selected', b.dataset.pv === idOf(at)));
+    wrap.innerHTML = paperOf(at, tobj);
+    box.classList.toggle('big', big);
+    if(big){ wrap.style.height = ''; } else fitPapers(ov);
+    ov.querySelector('.pvhint').textContent = big ? '原尺寸：可上下左右滑動' : '符合螢幕寬度';
+    ov.querySelector('[data-z]').textContent = big ? '符合寬度' : '放大';
+    box.scrollTop = 0; box.scrollLeft = 0;
+  };
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if(e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  ov.addEventListener('click', e => {
+    if(e.target === ov || e.target.closest('[data-x]')) return close();
+    const t = e.target.closest('[data-pv]'); if(t){ at = docs.find(p => idOf(p) === t.dataset.pv) || at; draw(); return; }
+    if(e.target.closest('[data-z]')){ big = !big; draw(); return; }
+    const d = e.target.closest('[data-pdf]'); if(d && pdfName) openPdf(d, at, pdfName(at));
+  });
+  document.body.appendChild(ov); draw();
 }
 
 /* ---------- 行員 ---------- */
@@ -5869,7 +6001,7 @@ function appTelMulti(cs){
     '<p id="telmsg" class="tmsg ' + tel.mt + '"' + (tel.msg ? '' : ' hidden') + ' role="status">' + (tel.msg ? '<span class="tl">處理狀態：</span>' + esc(tel.msg) : '') + '</p>' +
     '<div class="appnav cta"><span></span>' + (cs.sent ? '<span class="pill ok">已完成受理（' + esc(cs.sent) + '）</span>' : '<button class="btn" id="tsend"' + (allFinal ? '' : ' disabled') + '>完成受理（' + n + ' ' + unit + '）</button>') + '</div>';
   const telObj = () => ({rate:cs.rate, caseNo:cs.caseNo, memoNo:cs.memoNo});
-  view.querySelectorAll('[data-tdoc]').forEach(bt => bt.addEventListener('click', () => docSheet(cs.docs.find(p => p.id === bt.dataset.tdoc), telObj())));
+  view.querySelectorAll('[data-tdoc]').forEach(bt => bt.addEventListener('click', () => docSheet(cs.docs, bt.dataset.tdoc, telObj())));
   view.querySelectorAll('[data-tfinal]').forEach(el => el.addEventListener('change', () => { cs.parts[+el.dataset.tfinal].final = el.value; renderTeller(); }));
   view.querySelectorAll('[data-treason]').forEach(el => el.addEventListener('input', () => { cs.parts[+el.dataset.treason].reason = el.value; }));
   view.querySelector('#trate').addEventListener('input', e => { cs.rate = e.target.value; cs.rateAuto = false; const nt = Math.round((+f.amt || 0) * (+cs.rate || 0)); view.querySelector('#tntd').textContent = ntdText(f, nt); view.querySelector('#trateh').textContent = rateHint(cs, f); view.querySelector('#tthr').innerHTML = thrHtml(pseudo, f, nt); });
@@ -5911,7 +6043,7 @@ function telCase(cs){
     '<p id="telmsg" class="tmsg ' + tel.mt + '"' + (tel.msg ? '' : ' hidden') + ' role="status">' + (tel.msg ? '<span class="tl">處理狀態：</span>' + esc(tel.msg) : '') + '</p>' +
     '<div class="appnav cta"><span></span>' + (cs.sent ? '<span class="pill ok">已完成受理（' + esc(cs.sent) + '）</span>' : '<button class="btn" id="tsend"' + ((A || D) && cs.final ? '' : ' disabled') + '>完成受理</button>') + '</div>';
   const telObj = () => ({rate:cs.rate, caseNo:cs.caseNo, memoNo:cs.memoNo});
-  view.querySelectorAll('[data-tdoc]').forEach(b => b.addEventListener('click', () => docSheet(cs[b.dataset.tdoc], telObj())));
+  view.querySelectorAll('[data-tdoc]').forEach(b => b.addEventListener('click', () => docSheet(docs.map(t => cs[t]), cs[b.dataset.tdoc], telObj())));
   view.querySelector('#tfinal').addEventListener('change', e => { cs.final = e.target.value; renderTeller(); });
   const tr = view.querySelector('#treason'); if(tr) tr.addEventListener('input', e => { cs.reason = e.target.value; });
   view.querySelector('#trate').addEventListener('input', e => { cs.rate = e.target.value; cs.rateAuto = false; const nt = Math.round((+f.amt || 0) * (+cs.rate || 0)); view.querySelector('#tntd').textContent = ntdText(f, nt); view.querySelector('#trateh').textContent = rateHint(cs, f); view.querySelector('#tthr').innerHTML = thrHtml(base, f, nt); });
@@ -6054,7 +6186,10 @@ window.addEventListener('scroll', barSolid, {passive:true});
 
 /* ---------- 完成頁動畫 ---------- */
 function doneAnim(){
-  const c = view.querySelector('.okc'); if(!c || !c.animate) return;
+  try{ doneAnim0(); }catch(e){}
+}
+function doneAnim0(){
+  const c = view.querySelector('.tk-head .okc') || view.querySelector('.okc'); if(!c || !c.animate) return;
   c.animate([{transform:'scale(.3)', opacity:0}, {transform:'scale(1.12)', opacity:1, offset:.6}, {transform:'scale(1)', opacity:1}], {duration:560, easing:'cubic-bezier(.2,.8,.3,1.2)', fill:'backwards'});
   const p = c.querySelector('path');
   if(p && p.getTotalLength){ const L = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = L; p.animate([{strokeDashoffset:L}, {strokeDashoffset:0}], {duration:380, delay:300, easing:'ease-out', fill:'backwards'}); }
