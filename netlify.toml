@@ -1,7 +1,8 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
-  command = "echo no build"
+  # 部署時把版本號換成這次部署的臺灣時間（年月日時分秒，24 小時制）
+  command = 'V=$(date -u -d "+8 hours" +%Y%m%d%H%M%S) && sed -i "s/__FXBUILD__/$V/g" public/index.html public/app/index.html && echo "version $V"'
 
 [[headers]]
   for = "/app/*"
@@ -10,5 +11,15 @@
 
 [[headers]]
   for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/appendix/*"
   [headers.values]
     Cache-Control = "no-cache"

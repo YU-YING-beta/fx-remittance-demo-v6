@@ -1,5 +1,6 @@
-/* 外匯申報 APP：離線快取。頁面先連網取最新版（3 秒內沒回應就用快取），其他檔案先用快取。 */
-const V = 'fx-app-v1';
+/* 外匯申報 APP：離線快取。
+   頁面一律先連網取最新版（10 秒內沒回應或離線才用快取），避免手機停在舊版；其他檔案先用快取。 */
+const V = 'fx-app-v2';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -12,10 +13,12 @@ self.addEventListener('fetch', e => {
   if(r.method !== 'GET' || u.origin !== self.location.origin || u.pathname.startsWith('/api/')) return;
   if(r.mode === 'navigate'){
     e.respondWith((async () => {
-      const net = fetch(r).then(res => { if(res.ok){ const cp = res.clone(); caches.open(V).then(c => c.put('./', cp)); } return res; });
-      const slow = new Promise(ok => setTimeout(ok, 3000)).then(() => caches.match('./'));
-      try{ const first = await Promise.race([net, slow]); if(first) return first; return await net; }
-      catch(err){ return (await caches.match('./')) || Response.error(); }
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
+      try{
+        const res = await fetch(r, {cache:'no-store', signal:ctl.signal}); clearTimeout(t);
+        if(res.ok){ const cp = res.clone(); caches.open(V).then(c => c.put('./', cp)); }
+        return res;
+      }catch(err){ clearTimeout(t); return (await caches.match('./')) || Response.error(); }
     })());
     return;
   }

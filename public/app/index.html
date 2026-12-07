@@ -4706,11 +4706,23 @@ const A_KEYS = ['txDate','bank','chg','debitAcct','apNameZh','apState','apZip','
 const B_KEYS = ['txDate','cty','ctyOther','cur','amt','pay','inRef','inAcct','apKind','apName','apNameZh','apId','apResp','apBirth','apNat','apTel','apAddr','apCity','apCty','rmName','rmCty','rmBank','rmSwift','rmInfo','memo'];
 const D_KEYS = ['txDate','cty','ctyOther','cur','amt','pay','apKind','apNameZh','apName','apId','apResp','apBirth','apNat','apTel','dcDate','dcAddrZh','dcArcIssue','dcArcExp','dcAuth','dcReg'];
 const pick = (f, keys) => { const o = {}; keys.forEach(k => { const v = f[k]; if(v != null && v !== '' && !(Array.isArray(v) && !v.length)) o[k] = typeof v === 'string' ? v.trim() : v; }); return o; };
+/* 暫存預填代號：最多試 3 次；前一次其實已寫入（回應遺失）時，讀回確認內容相同即算成功；失敗原因記在 SAVE_ERR */
+let SAVE_ERR = '';
 async function saveCode(code, payload){
-  if(!DB) return false;
-  try{ if(USER && USER.can && (await USER.can('data.write')) === false) return false; }catch(e){}
-  try{ await withTimeout(DB.doc('prefill/' + code).set({payload:JSON.stringify(payload), t:payload.t, created:Date.now(), validUntil:payload.e, used:false}), 8000); return true; }
-  catch(e){ return false; }
+  SAVE_ERR = '';
+  if(!DB){ SAVE_ERR = '暫存功能尚未載入'; return false; }
+  try{ if(USER && USER.can && (await USER.can('data.write')) === false){ SAVE_ERR = '此檢視沒有寫入權限'; return false; } }catch(e){}
+  const doc = DB.doc('prefill/' + code), body = {payload:JSON.stringify(payload), t:payload.t, created:Date.now(), validUntil:payload.e, used:false};
+  for(let i = 0; i < 3; i++){
+    try{ await withTimeout(doc.set(body), 10000); return true; }
+    catch(e){
+      try{ const g = await withTimeout(doc.get(), 6000); if(g && g.exists && g.data() && g.data().payload === body.payload) return true; }catch(e2){}
+      SAVE_ERR = e && e.code === 'timeout' ? '連線逾時' : e && e.status ? '伺服器回應 ' + e.status : '網路連線失敗';
+      if(i < 2) await new Promise(r => setTimeout(r, 800 * (i + 1)));
+    }
+  }
+  try{ console.warn('[prefill] save failed:', code, SAVE_ERR); }catch(e){}
+  return false;
 }
 async function submitForm(){
   const errs = validate();
@@ -4733,7 +4745,7 @@ async function submitForm(){
     const part = {m:mt, dc, ans:base.ans, amt:String(f.amt)}; if(base.o) part.o = 1;
     const bundle = {v:5, t:'M', c:cA, k:base.k, e:base.e, w:base.w, p:base.p, d:'out', nd:1, ts:base.ts, f:pick(f, uniq(A_KEYS.concat(D_KEYS))), parts:[part]};
     const docs = expandBundle(bundle), ok = await saveCode(cA, bundle);
-    cust.out = {multi:true, single:true, bundle, docs, ok, din:false, doc:docs[0].id, r, dc}; cust.stage = 'out'; renderCustomer();
+    cust.out = {multi:true, single:true, bundle, docs, ok, err:SAVE_ERR, din:false, doc:docs[0].id, r, dc}; cust.stage = 'out'; renderCustomer();
     if(typeof toTop0 === 'function') toTop0(); else window.scrollTo({top: document.querySelector('.localnav').getBoundingClientRect().top + window.scrollY});
     return;
   }
@@ -4754,7 +4766,7 @@ async function submitMulti(){
   const bundle = {v:5, t:'M', c:K, k:newCode(), e:f.txDate || todayStr(), w:who, p:cust.a.party, d:din ? 'in' : 'out', nd:nd ? 1 : 0, ts:Date.now(), f:pick(f, keys), parts:parts.map(x => { const o = {m:x.m, dc:x.dc, ans:x.ans, amt:x.amt}; if(x.o) o.o = 1; if(x.memo) o.memo = x.memo; return o; })};
   const docs = expandBundle(bundle);
   const ok = docs.length ? await saveCode(K, bundle) : false;
-  cust.out = {multi:true, bundle, docs, ok, din, doc:docs.length ? docs[0].id : ''}; cust.stage = 'out'; renderCustomer();
+  cust.out = {multi:true, bundle, docs, ok, err:SAVE_ERR, din, doc:docs.length ? docs[0].id : ''}; cust.stage = 'out'; renderCustomer();
   toTop0();
 }
 function expandBundle(b){
@@ -5143,6 +5155,17 @@ async function saveFile(btn, filename, makeBlob){
 const qrBlob = p => new Promise(res => { const q = qrMake(qrText(p)); qrCanvas(q, 8).toBlob(res, 'image/png'); });
 
 /* ---------- v4: customer output ---------- */
+/* 「重新暫存代號」：成功後重畫完成頁 */
+function bindRetry(o, save, redraw){
+  const rt = view.querySelector('#mRetry'); if(!rt) return;
+  rt.addEventListener('click', async () => {
+    rt.disabled = true; rt.textContent = '暫存中…';
+    const good = await save();
+    if(good){ o.ok = true; o.err = ''; o.anim = 1; if(typeof toast === 'function') toast('預填代號已暫存'); redraw(); }
+    else { o.err = SAVE_ERR; rt.disabled = false; rt.textContent = '重新暫存代號'; if(typeof toast === 'function') toast('仍無法暫存（' + SAVE_ERR + '），請改出示 QR Code'); }
+  });
+}
+const APP_VER = '__FXBUILD__';
 /* 完成頁票券：深藍標題列＋金色打勾（APP 與成品網站共用） */
 const OKC_SVG = '<svg width="26" height="20" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.5 7.5l5 5 10-11" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 function tkHead(title, sub, tag){ tag = tag || 'h2'; return '<div class="tk-head"><span class="okc">' + OKC_SVG + '</span><div><' + tag + ' class="hq tkt">' + esc(title) + '</' + tag + '>' + (sub ? '<p class="tk-sub">' + subHtml(sub) + '</p>' : '') + '</div></div>'; }
@@ -5219,7 +5242,7 @@ function custOutMulti(){
     '<div class="tk-notch" aria-hidden="true"><span></span></div>' +
     '<div class="tk-foot"><div><p class="tk-k">預填代號</p><p class="ocode' + (o.ok ? '' : ' off') + '">' + fmtCode(b.c) + '</p></div><span class="tkbadge' + (o.ok ? '' : ' warn') + '">' + (o.ok ? '有效至 ' + slash(b.e) : '請出示 QR') + '</span></div>' +
     '<p class="st-note">' + (o.ok ? '行員帶入一次就會帶入' + (one ? '申請書與申報書' : '全部文件') + '，帶入後代號即失效' : '此檢視無法寫入暫存資料，代號未啟用；臨櫃請出示 QR Code') + '</p>' +
-    '<div class="st-act">' + (DL ? '<button class="btn ghost" data-qr="1">下載 QR Code</button>' : '<p class="small">此檢視無法下載檔案，請截圖保存 QR Code。</p>') + '</div></div>';
+    '<div class="st-act">' + (o.ok ? '' : '<button class="btn" id="mRetry">重新暫存代號</button>') + (DL ? '<button class="btn ghost" data-qr="1">下載 QR Code</button>' : '<p class="small">此檢視無法下載檔案，請截圖保存 QR Code。</p>') + '</div>' + (o.ok || !o.err ? '' : '<p class="st-note">原因：' + esc(o.err) + '</p>') + '</div>';
   const list = '<div class="ocard"><p class="o-kind">需要的文件</p>' + docRows(docs, p => (DL ? '<button class="dpdf" data-pdf="' + p.id + '">PDF</button>' : '') + '<button class="link" data-view="' + p.id + '">預覽</button>') + (hasD ? '' : noDNote(f)) + '</div>';
   view.innerHTML = '<div class="panel"><h2 class="q">臨櫃時出示 QR Code 或告知預填代號</h2>' +
     '<p>' + (one ? '這筆匯款需要匯出匯款申請書與外匯收支或交易申報書，兩份文件共用一個預填代號，行員帶入一次即可。' : '這筆' + (din ? '匯入款' : '匯款') + '包含 ' + n + ' 種用途，依實務分成 ' + n + ' ' + (din ? '筆申報' : '張申請書') + (hasD ? '，另附一張外匯收支或交易申報書' : '') + '。所有文件共用一個預填代號，行員帶入一次即可。') + '行員核對、填寫匯率後，請你親自簽章；誠實申報的責任在簽章時成立。</p>' +
@@ -5239,6 +5262,7 @@ function custOutMulti(){
   view.querySelector('#again').addEventListener('click', resetCust);
   view.querySelector('#edit').addEventListener('click', () => { cust.stage = 'form'; renderCustomer(); });
   view.querySelector('#demoTel').addEventListener('click', async () => { await telFromText(qrText(qrP), '示範掃描 QR Code'); show('teller'); });
+  bindRetry(o, () => saveCode(b.c, b), custOutMulti);
   tkOnce(cust.out);
 }
 function custOut(){
@@ -5675,7 +5699,7 @@ function renderCover(){
       '<div class="cv-wheel" role="img" aria-label="分類代碼滾輪停在 19D"><div class="cv-sel"></div><div class="cv-roll">' + COVER_CODES.map(c => '<div' + (c === '19D' ? ' class="on"' : '') + '>' + c + '</div>').join('') + '</div><div class="cv-fade"></div></div></div>' +
     '<div class="cv-team">' + TEAM.map(m => '<div class="cv-card"><b>' + m[1] + '</b><span>' + m[0] + '</span></div>').join('') + '</div>' +
     '<button class="cv-go" id="cvGo"><span>點擊進入</span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>' +
-    '<p class="cv-fine">示範用 APP・所有資料皆為虛構</p></div>';
+    '<p class="cv-fine">示範用 APP・所有資料皆為虛構・版本 ' + APP_VER + '</p></div>';
   view.querySelector('#cvGo').addEventListener('click', () => show('home'));
   coverStart(view.querySelector('.cover'));
 }
@@ -5863,7 +5887,8 @@ function appOutMulti(){
     '<div class="ticket">' + tkHead('申請資料已產生', tkSubB(b), 'h1') + '<div class="qrblock"><div class="bigqr"><img src="' + qrUrl(qrP) + '" alt="整筆匯款的 QR Code"></div><p class="tk-qrhint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10.5a2 2 0 0 1 4 0V13M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.5 16.6a2 2 0 0 1 3-2.6L9 15.5"/></svg>長按 QR Code 可儲存圖片</p></div>' +
       '<div class="tk-notch" aria-hidden="true"><span></span></div>' +
       '<div class="tk-foot"><div><p class="tk-k">預填代號</p><p class="bigcode' + (ok ? '' : ' off') + '">' + fmtCode(b.c) + '</p></div><span class="badge' + (ok ? '' : ' warn') + '">' + (ok ? '有效至 ' + slash(b.e) : '請出示 QR') + '</span></div></div>' +
-    '<p class="hsub c tk-hint">' + (ok ? '臨櫃出示 QR Code，或告知預填代號；行員帶入一次就會帶入' + (one ? '申請書與申報書' : '全部文件') + '，帶入後代號即失效' : '此檢視無法暫存代號，請臨櫃出示 QR Code') + '</p>' +
+    '<p class="hsub c tk-hint">' + (ok ? '臨櫃出示 QR Code，或告知預填代號；行員帶入一次就會帶入' + (one ? '申請書與申報書' : '全部文件') + '，帶入後代號即失效' : '代號暫存失敗' + (o.err ? '（' + esc(o.err) + '）' : '') + '，可再試一次；臨櫃出示 QR Code 也能帶入全部資料') + '</p>' +
+    (ok ? '' : '<div class="acts" style="justify-content:center"><button class="btn" id="mRetry">重新暫存代號</button></div>') +
     (din ? '<div class="note1">本筆須簽署外匯收支或交易申報書（結售外匯專用）。<br><span class="small">' + IN_NOTE + '</span></div>' : '') +
     '<p class="eyebrow" style="margin-top:24px">需要的文件</p>' + docRows(docs, p => '<button class="dpdf" data-pdf="' + p.id + '" aria-label="開啟' + esc(docRowInfo(p).name) + ' PDF">PDF</button>') +
     (b.nd || din ? '' : noDNote(f)) +
@@ -5873,6 +5898,7 @@ function appOutMulti(){
   const pdfNameM = p => (p.t === 'D' ? 'FX-Declaration_' : 'FX-Application_' + ((p.f && p.f.bank) || 'bot') + '_') + p.c + (p.of ? '_' + p.part : '') + '.pdf';
   view.querySelectorAll('[data-pdf]').forEach(bt => bt.addEventListener('click', e => { const p = byId(bt.dataset.pdf); openPdf(e.currentTarget, p, pdfNameM(p)); }));
   bindRows(docs, pdfNameM);
+  bindRetry(o, () => saveCode(b.c, b), appOutMulti);
   view.querySelector('#again').addEventListener('click', () => { resetCust(); topY(); });
   view.querySelector('#demoTel').addEventListener('click', async () => { await telFromText(qrText(qrP), '示範掃描 QR Code'); appPin = true; show('teller'); });
   topY();
@@ -6243,7 +6269,11 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
 
 /* ---------- PWA：只在正式網站註冊離線快取（Claude 版不註冊） ---------- */
 if('serviceWorker' in navigator && location.protocol === 'https:' && !(window.claude && typeof window.claude.use === 'function')){
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  window.addEventListener('load', () => {
+    const had = !!navigator.serviceWorker.controller; let done = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if(had && !done){ done = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(r => { try{ r.update(); }catch(e){} }).catch(() => {});
+  });
 }
 
 
@@ -6257,9 +6287,9 @@ if(window.claude && typeof window.claude.use === 'function'){
   DB = {doc: path => {
     const url = '/api/prefill/' + encodeURIComponent(String(path).split('/')[1] || '');
     return {
-      set: async obj => { const r = await fetch(url, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(obj)}); if(!r.ok) throw new Error('save failed'); },
-      get: async () => { const r = await fetch(url, {cache:'no-store'}); if(!r.ok) throw new Error('get failed'); const j = await r.json(); return {exists:!!j.exists, data:() => j.data}; },
-      update: async () => { const r = await fetch(url, {method:'PATCH'}); if(!r.ok) throw new Error('update failed'); }
+      set: async obj => { const r = await fetch(url, {method:'PUT', cache:'no-store', headers:{'Content-Type':'application/json'}, body:JSON.stringify(obj)}); if(!r.ok){ const e = new Error('save failed'); e.status = r.status; throw e; } },
+      get: async () => { const r = await fetch(url, {cache:'no-store'}); if(!r.ok){ const e = new Error('get failed'); e.status = r.status; throw e; } const j = await r.json(); return {exists:!!j.exists, data:() => j.data}; },
+      update: async () => { const r = await fetch(url, {method:'PATCH', cache:'no-store'}); if(!r.ok){ const e = new Error('update failed'); e.status = r.status; throw e; } }
     };
   }};
   DL = {save: async ({filename, data}) => { const u = URL.createObjectURL(data); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }};
