@@ -481,6 +481,16 @@ textarea:focus-visible,input[type=date]:focus-visible{outline:3px solid var(--ac
 .ans{margin-top:24px}
 .ans summary{cursor:pointer;font-weight:600;font-size:15px}
 .ans table{margin-top:8px}
+/* 作答紀錄：題目可換行；手機上題目在上、答案在下，避免答案欄被擠到看不見 */
+.ans tbody th{white-space:normal;width:58%}
+.ans td{color:var(--ink);font-weight:600}
+@media (max-width:640px){
+  .ans table,.ans tbody,.ans tr,.ans th,.ans td{display:block;width:auto!important;min-width:0}
+  .ans tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+  .ans tbody th,.ans td{border:0;padding:0;text-align:left}
+  .ans td{margin-top:3px}
+}
+
 .empty{margin-top:28px}
 
 /* v4 overview band */
