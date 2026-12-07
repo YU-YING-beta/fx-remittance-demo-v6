@@ -5375,7 +5375,7 @@ function renderTeller(){
         (changed ? '<div class="fld wide"><label class="f" for="treason">更正原因</label><input id="treason" type="text" value="' + esc(cs.reason) + '" placeholder="例如：客戶補充說明為顧問服務，非軟體授權"><p class="fh">更正原因會連同客戶作答紀錄保存，可回頭檢討哪些題目最常被更正</p></div>' : '') +
         '<div class="fld"><label class="f" for="trate">匯率</label><input id="trate" type="number" step="0.0001" min="0" value="' + esc(cs.rate) + '"><p class="fh" id="trateh">' + esc(rateHint(cs, f)) + '</p></div>' +
         '<div class="fld"><p class="f">' + (f.pay === 'twd' ? '新臺幣金額' : '等值新臺幣') + '</p><p class="tv" id="tntd">' + ntdText(f, ntd) + '</p></div>' +
-        '<div class="fld wide" id="tthr">' + thrHtml(base, f, ntd) + '</div>' +
+        '<div class="fld wide" id="tthr">' + thrHtml(base, f, ntd, !!cs.D) + '</div>' +
         (D || base.x ? '<div class="fld"><label class="f" for="tcase">送件編號</label><input id="tcase" type="text" value="' + esc(cs.caseNo) + '"></div><div class="fld"><label class="f" for="tmemo">外匯水單編號</label><input id="tmemo" type="text" value="' + esc(cs.memoNo) + '"></div>' : '') +
       '</div>' +
       '<details class="ans"><summary>客戶作答紀錄（' + Object.keys(parseAns(base.ans)).length + ' 題）</summary><div class="tablewrap"><table><tbody>' + ansList(base.ans) + '</tbody></table></div><p class="small">產生時間 ' + new Date(base.ts).toLocaleString('zh-TW', {hour12:false}) + '</p></details>' +
@@ -5400,7 +5400,7 @@ function renderTeller(){
   view.querySelector('#tfinal').addEventListener('change', e => { cs.final = e.target.value; renderTeller(); });
   const tr = view.querySelector('#treason'); if(tr) tr.addEventListener('input', e => { cs.reason = e.target.value; });
   const f = (cs.A || cs.B || cs.D).f;
-  view.querySelector('#trate').addEventListener('input', e => { cs.rate = e.target.value; cs.rateAuto = false; const nt = Math.round((+f.amt || 0) * (+cs.rate || 0)); const n = view.querySelector('#tntd'); if(n) n.textContent = ntdText(f, nt); const h = view.querySelector('#trateh'); if(h) h.textContent = rateHint(cs, f); const th = view.querySelector('#tthr'); if(th) th.innerHTML = thrHtml(cs.A || cs.B || cs.D, f, nt); drawPaper(); });
+  view.querySelector('#trate').addEventListener('input', e => { cs.rate = e.target.value; cs.rateAuto = false; const nt = Math.round((+f.amt || 0) * (+cs.rate || 0)); const n = view.querySelector('#tntd'); if(n) n.textContent = ntdText(f, nt); const h = view.querySelector('#trateh'); if(h) h.textContent = rateHint(cs, f); const th = view.querySelector('#tthr'); if(th) th.innerHTML = thrHtml(cs.A || cs.B || cs.D, f, nt, !!cs.D); drawPaper(); });
   ['tcase','tmemo'].forEach(id => { const el = view.querySelector('#' + id); if(el) el.addEventListener('input', e => { cs[id === 'tcase' ? 'caseNo' : 'memoNo'] = e.target.value; drawPaper(); }); });
   const ts = view.querySelector('#tsend'); if(ts) ts.addEventListener('click', () => {
     const A = cs.A || cs.B || cs.D, fa = A.f, din = A.d === 'in';
@@ -5477,10 +5477,11 @@ function rateHint(cs, f){
   return '行員已修改；' + src + '為 ' + fmtRate(b);
 }
 function ntdText(f, nt){ return f.pay === 'twd' ? 'TWD ' + fmt(nt) : '約 TWD ' + fmt(nt) + '（' + (SRC[fDir(f)][f.pay] || '非新臺幣結匯') + '，不結匯）'; }
-function thrHtml(base, f, nt){
+function thrHtml(base, f, nt, hasD){
   if(f.pay !== 'twd' || !(+f.amt > 0) || !(nt > 0)) return '';
   if(base.d === 'in' && base.dc === '310') return '';
-  const now = nt >= 500000, had = base.t === 'D' || !!base.x;
+  /* hasD：這筆案件實際帶入的文件裡有沒有申報書（單一用途的申請書與申報書共用代號時，申請書本身不帶 x） */
+  const now = nt >= 500000, had = hasD != null ? !!hasD : (base.t === 'D' || !!base.x);
   if(now === had) return '';
   return note2(now ? '需補填申報書' : '請確認是否仍需申報書', '依目前匯率換算為新臺幣 ' + fmt(nt) + ' 元，' + (now ? '已達 50 萬元，但客戶產生文件時未達門檻、未附申報書，請客戶補填外匯收支或交易申報書（' + (fDir(f) === 'in' ? '結售' : '結購') + '外匯專用）。' : '未達 50 萬元；客戶產生文件時已達門檻並附申報書，請確認是否仍需申報書。'));
 }
@@ -6035,7 +6036,7 @@ function telCase(cs){
       '<div class="fld"><label class="f" for="tfinal">確認分類</label><select id="tfinal">' + opts + '</select></div>' +
       (changed ? '<div class="fld"><label class="f" for="treason">更正原因</label><input id="treason" type="text" value="' + esc(cs.reason) + '" placeholder="例如：客戶補充說明為顧問服務"></div>' : '') +
       '<div class="fld"><label class="f" for="trate">匯率</label><input id="trate" type="number" inputmode="decimal" step="0.0001" min="0" value="' + esc(cs.rate) + '"><p class="fh" id="trateh">' + esc(rateHint(cs, f)) + '</p></div>' +
-      '<div class="fld"><p class="f">' + (f.pay === 'twd' ? '新臺幣金額' : '等值新臺幣') + '</p><p class="tv" id="tntd">' + ntdText(f, ntd) + '</p></div><div id="tthr">' + thrHtml(base, f, ntd) + '</div>' +
+      '<div class="fld"><p class="f">' + (f.pay === 'twd' ? '新臺幣金額' : '等值新臺幣') + '</p><p class="tv" id="tntd">' + ntdText(f, ntd) + '</p></div><div id="tthr">' + thrHtml(base, f, ntd, !!cs.D) + '</div>' +
       (D || base.x ? '<div class="fld"><label class="f" for="tcase">送件編號</label><input id="tcase" type="text" value="' + esc(cs.caseNo) + '"></div><div class="fld"><label class="f" for="tmemo">外匯水單編號</label><input id="tmemo" type="text" value="' + esc(cs.memoNo) + '"></div>' : '') +
     '</div>' +
     '<div class="acts">' + docs.map(t => '<button class="btn ghost" data-tdoc="' + t + '">預覽' + (t === 'D' ? '申報書' : '申請書') + '</button>').join('') + '</div>' +
@@ -6046,7 +6047,7 @@ function telCase(cs){
   view.querySelectorAll('[data-tdoc]').forEach(b => b.addEventListener('click', () => docSheet(docs.map(t => cs[t]), cs[b.dataset.tdoc], telObj())));
   view.querySelector('#tfinal').addEventListener('change', e => { cs.final = e.target.value; renderTeller(); });
   const tr = view.querySelector('#treason'); if(tr) tr.addEventListener('input', e => { cs.reason = e.target.value; });
-  view.querySelector('#trate').addEventListener('input', e => { cs.rate = e.target.value; cs.rateAuto = false; const nt = Math.round((+f.amt || 0) * (+cs.rate || 0)); view.querySelector('#tntd').textContent = ntdText(f, nt); view.querySelector('#trateh').textContent = rateHint(cs, f); view.querySelector('#tthr').innerHTML = thrHtml(base, f, nt); });
+  view.querySelector('#trate').addEventListener('input', e => { cs.rate = e.target.value; cs.rateAuto = false; const nt = Math.round((+f.amt || 0) * (+cs.rate || 0)); view.querySelector('#tntd').textContent = ntdText(f, nt); view.querySelector('#trateh').textContent = rateHint(cs, f); view.querySelector('#tthr').innerHTML = thrHtml(base, f, nt, !!cs.D); });
   ['tcase','tmemo'].forEach(id => { const el = view.querySelector('#' + id); if(el) el.addEventListener('input', e => { cs[id === 'tcase' ? 'caseNo' : 'memoNo'] = e.target.value; }); });
   const ts = view.querySelector('#tsend'); if(ts) ts.addEventListener('click', () => {
     const A = base, fa = A.f, din = A.d === 'in';
