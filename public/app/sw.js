@@ -1,6 +1,6 @@
-/* 外匯申報 APP：離線快取。
+/* DeclarEZ APP：離線快取。
    頁面一律先連網取最新版（10 秒內沒回應或離線才用快取），避免手機停在舊版；其他檔案先用快取。 */
-const V = 'fx-app-v2';
+const V = 'fx-app-v3';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

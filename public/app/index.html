@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>外匯申報 APP</title>
+<title>DeclarEZ</title>
 <meta name="theme-color" content="#F4F6FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="外匯申報">
+<meta name="apple-mobile-web-app-title" content="DeclarEZ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1059,6 +1059,37 @@ html{background:#F4F6FA}
 .cv-go{background:#0B1F3A;box-shadow:0 16px 30px -16px rgba(11,31,58,.55)}
 .cv-go i{background:#D4A93C;color:#0B1F3A}
 .cv-fine{color:#5B6B82}
+/* 封面 DeclarEZ：航空信封＋郵票組員卡（信封尺寸用 em，依螢幕寬高等比縮放） */
+.cover{background:#F3F5F9}
+.cover .cv-school{color:#3E4C63}
+.cover{padding-top:calc(26px + env(safe-area-inset-top,0px))}
+.cv-mid{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 0 24px}
+.cv-env{--stripe:repeating-linear-gradient(-45deg,#0B1F3A 0 7em,#fff 7em 12em,#D4A93C 12em 19em,#fff 19em 24em);position:relative;flex:none;font-size:1.25px;font-size:max(.9px,min(calc((100vw - 52px) / 232),calc((100vh - 412px) / 244),1.5px));font-size:max(.9px,min(calc((100vw - 52px) / 232),calc((100svh - 412px) / 244),1.5px));width:232em;height:140em;margin:104em auto 0;filter:drop-shadow(0 16px 22px rgba(11,31,58,.16))}
+.cv-back{position:absolute;inset:0;border-radius:8em;background:#E4E9F1}
+.cv-cw{position:absolute;left:0;right:0;bottom:0;top:-420em;overflow:hidden;z-index:2;border-radius:0 0 8em 8em}
+.cv-letter{position:absolute;left:12em;right:12em;top:428em;height:150em;background:#fff;border-radius:7em;box-shadow:0 10px 24px -14px rgba(11,31,58,.5);padding:14em 12em;text-align:center}
+.cv-letter i{display:block;width:34em;height:3em;border-radius:2em;background:#D4A93C;margin:0 auto 12em}
+.cv-name{margin:0;font-size:30em;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#0B1F3A}
+.cv-name span{color:#B8892A}
+.cv-letter small{display:block;margin-top:.7em;font-size:8.5em;letter-spacing:.22em;color:#8793A6;font-weight:600}
+.cv-fw{position:absolute;inset:0;z-index:3}
+.cv-front,.cv-flap{border:6em solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--stripe) border-box}
+.cv-front{position:absolute;inset:0;border-radius:8em;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.cv-flw{position:absolute;left:0;right:0;top:0;height:84em;z-index:4;perspective:700px}
+.cv-flr{position:absolute;inset:0;transform-origin:top}
+.cv-flap{position:absolute;inset:0;border-bottom:0;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8em 8em 0 0}
+.cv-stamp{position:absolute;right:16em;bottom:16em;width:36em;height:42em;padding:3em;background:#D4A93C;color:#0B1F3A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;box-shadow:inset 0 0 0 6em #fff,inset 0 0 0 7em rgba(11,31,58,.25);-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.2em at 3em 3em,transparent 96%,#000) -3em -3em/6em 6em;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.2em at 3em 3em,transparent 96%,#000) -3em -3em/6em 6em;transform:rotate(4deg)}
+.cv-stamp b{font-size:13em}.cv-stamp small{font-size:6em;font-weight:700;margin-top:.5em}
+.cv-pm{position:absolute;right:38em;bottom:22em;width:46em;height:46em;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(11,31,58,.55);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg)}
+.cv-pm span{font:700 6em/1.3 ui-monospace,"SF Mono",Menlo,monospace;color:rgba(11,31,58,.6);letter-spacing:.08em}
+.cv-pm::after{content:"";position:absolute;left:36em;top:14em;width:40em;height:16em;background:repeating-linear-gradient(rgba(11,31,58,.45) 0 1.2px,transparent 1.2px 5em)}
+.cover .cv-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:30px 0 0}
+.cv-mem{filter:drop-shadow(0 6px 9px rgba(11,31,58,.16))}
+.cv-perf{background:#fff;padding:4px;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.7px at 4px 4px,transparent 96%,#000) -4px -4px/8px 8px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.7px at 4px 4px,transparent 96%,#000) -4px -4px/8px 8px}
+.cv-perf div{padding:11px 13px;box-shadow:inset 0 0 0 1px rgba(184,137,42,.35)}
+.cv-perf b{display:block;font-size:17px;font-weight:700;color:#0B1F3A}
+.cv-perf span{display:block;margin-top:3px;font-size:11.5px;color:#5B6B82;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.cover .cv-go{margin-top:0}
 
 /* 回到研究成果網站 */
 .siteback{display:flex;align-items:center;justify-content:center;gap:6px;margin:20px auto 0;padding:10px 16px;min-height:44px;width:fit-content;border-radius:999px;font-size:15px;font-weight:600;color:var(--navy,#0B1F3A);text-decoration:none;background:rgba(11,31,58,.06);transition:background-color .15s,transform .12s}
@@ -4276,9 +4307,19 @@ FD.oti = {h:'其他', d:'', f:[{k:'memo', l:'備註', e:'Remarks', t:'textarea',
 FD.dci = Object.assign({}, FD.dc, {h:'外匯收支或交易申報書（結售外匯專用）', d:'結售為新臺幣且金額達新臺幣 50 萬元，或分類為 310 僑外股本投資時，須填寫申報書。共同欄位已自動帶入，只需補下列資料。'});
 const ctxOf = () => ({who:cust.a.who, party:cust.a.party, dir:cust.a.dir === 'in' ? 'in' : 'out', code:cust.mp ? (curCode() || null) : cust.ov || (isSure(derive(cust.a).code) ? derive(cust.a).code : null), codes:cust.mp ? cust.mp.map(partCode) : null});
 const call = (x, f, c) => typeof x === 'function' ? x(f, c) : x;
-function allSections(f){ if(fDir(f) === 'in'){ const s = ['rin','api','rm','oti']; if(needD(f)) s.push('dci'); return s; } const s = ['rem','ap','bk','bf','ot']; if(needD(f)) s.push('dc'); return s; }
+function allSections(f){
+  const s = fDir(f) === 'in' ? ['rin','api','rm','oti'] : ['rem','ap','bk','bf','ot'];
+  if(needD(f)) s.push(fDir(f) === 'in' ? 'dci' : 'dc');
+  /* 沒有任何欄位要填的部分不分頁（例如多種用途時「其他」只剩每張申請書各自的備註） */
+  let c = null; try{ c = ctxOf(); }catch(e){}
+  return c ? s.filter(x => x === 'dc' || x === 'dci' || fieldsOf(x, f).some(d => visible(d, f, c))) : s;
+}
 function fieldsOf(sec, f){ const out = []; FD[sec].f.forEach(d => { if(d.k === '@extra') (EXTRA[f.cty] || []).forEach(x => out.push(x)); else out.push(d); }); return out; }
-const visible = (d, f, c) => !d.show || d.show(f, c);
+/* 多種用途匯出：每張申請書各自填備註，下方共用的「備註」欄不再顯示 */
+const memoPerSheet = c => !!(typeof cust !== 'undefined' && cust && cust.mp && cust.mp.length > 1 && (c && c.dir ? c.dir : fDir(cust.f || {})) === 'out');
+const visible = (d, f, c) => !(d.k === 'memo' && memoPerSheet(c)) && (!d.show || d.show(f, c));
+/* 案件顯示客戶拿到的預填代號，而不是內部配對用的 k */
+const caseCode = cs => { const p = cs && (cs.bundle || cs.A || cs.B || cs.D); return p && p.c ? fmtCode(p.c) : (cs ? cs.k : ''); };
 
 /* ---------- v4: scenarios (all fictitious) ---------- */
 const SCN = [
@@ -4436,8 +4477,8 @@ function multiHead(f, d){
 }
 function multiMemo(f, d){
   const mp = cust.mp;
-  return (d === 'out' ? '<section class="panel fsec"><p class="step">各張申請書</p><h2 class="q">匯款附言</h2><p class="hint">預設與下方「備註」相同；某一張要寫不同的附言（例如不同發票號碼），再填在這裡。SWIFT 電文只支援英數字。</p>' +
-      mp.map((x, i) => '<div class="mmemo"><label class="f" for="mmemo' + i + '">第 ' + (i + 1) + ' 張｜' + esc(partCode(x) || '待確認') + '　' + esc(money(f.cur, x.amt)) + '</label><input id="mmemo' + i + '" type="text" lang="en" maxlength="140" data-mmemo="' + i + '" value="' + esc(x.memo || '') + '" placeholder="與備註相同">' + (cust.err['mmemo' + i] ? '<p class="fe">' + esc(cust.err['mmemo' + i]) + '</p>' : '') + '</div>').join('') + '</section>' : '');
+  return (d === 'out' ? '<section class="panel fsec"><p class="step">各張申請書</p><h2 class="q">備註（Remarks）</h2><p class="hint">每張申請書各有自己的備註，會印在該張申請書的備註欄，例如各自的發票號碼（選填）。SWIFT 電文只支援英數字，約 140 字元。</p>' +
+      mp.map((x, i) => '<div class="mmemo"><label class="f" for="mmemo' + i + '">第 ' + (i + 1) + ' 張｜' + esc(partCode(x) || '待確認') + '　' + esc(money(f.cur, x.amt)) + '</label><input id="mmemo' + i + '" type="text" lang="en" maxlength="140" data-mmemo="' + i + '" value="' + esc(x.memo || '') + '" placeholder="例如 INV 1234">' + (cust.err['mmemo' + i] ? '<p class="fe">' + esc(cust.err['mmemo' + i]) + '</p>' : '') + '</div>').join('') + '</section>' : '');
 }
 function researchPanel(r){ return ''; }
 function overrideCtl(){
@@ -4685,8 +4726,11 @@ function custForm(){
       else ['rmSwift','rmBank','rmCty'].forEach(x => { if(o[x] != null) force.add(x); });
     }
     if(cust.mp){ delete o.cur; delete o.amt; }
+    /* 多種用途匯出：示範備註填到各張申請書（只填空白的） */
+    const sheetMemo = memoPerSheet() && o.memo ? o.memo : ''; if(sheetMemo) delete o.memo;
     let n = 0;
     Object.keys(o).forEach(x => { const v = f[x]; if(v == null || v === '' || (Array.isArray(v) && !v.length) || force.has(x)){ if(f[x] !== o[x]) n++; f[x] = o[x]; delete cust.err[x]; } });
+    if(sheetMemo) cust.mp.forEach(x => { if(!(x.memo || '').trim()){ x.memo = sheetMemo; n++; } });
     if(o.cur) cust.curTouched = true;
     reRender();
     const t = document.createElement('div'); t.className = 'toastx'; t.setAttribute('role', 'status'); t.textContent = n ? '已帶入 ' + n + ' 個欄位的示範資料' : '欄位都已填寫，沒有需要帶入的資料'; document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
@@ -4771,7 +4815,7 @@ async function submitMulti(){
 }
 function expandBundle(b){
   const n = b.parts.length, docs = [], common = {v:5, k:b.k, e:b.e, w:b.w, p:b.p, d:b.d, ts:b.ts, c:b.c, bundle:b};
-  if(b.d !== 'in') b.parts.forEach((x, i) => docs.push(Object.assign({}, common, {t:'A', id:'A' + (i + 1), part:n > 1 ? i + 1 : undefined, of:n > 1 ? n : undefined, x:'', m:x.m, dc:x.dc, o:x.o, ans:x.ans, f:Object.assign({}, b.f, {amt:x.amt, memo:x.memo || b.f.memo || ''})})));
+  if(b.d !== 'in') b.parts.forEach((x, i) => docs.push(Object.assign({}, common, {t:'A', id:'A' + (i + 1), part:n > 1 ? i + 1 : undefined, of:n > 1 ? n : undefined, x:'', m:x.m, dc:x.dc, o:x.o, ans:x.ans, f:Object.assign({}, b.f, {amt:x.amt, memo:(n > 1 ? x.memo : (x.memo || b.f.memo)) || ''})})));
   if(b.nd) docs.push(Object.assign({}, common, {t:'D', id:'D', x:'', m:b.parts[0].m, dc:b.parts[0].dc, ans:b.parts[0].ans, parts:n > 1 ? b.parts : undefined, f:b.f}));
   return docs;
 }
@@ -5384,7 +5428,7 @@ function renderTeller(){
     '<div class="tin-qr"><p class="f">QR Code</p><div class="tin-row"><label class="btn ghost filebtn">上傳 QR Code 圖片<input type="file" id="tfile" accept="image/*"></label>' + camBtn + '</div></div></div>' +
     (tel.cam ? '<div class="camwrap"><video id="camv" playsinline muted></video></div>' : '') +
     '<p id="telmsg" class="tmsg ' + tel.mt + '"' + (tel.msg ? '' : ' hidden') + ' role="status">' + (tel.msg ? '<span class="tl">處理狀態：</span>' + esc(tel.msg) : '') + '</p>';
-  if(tel.order.length > 1) html += '<div class="seg cases">' + tel.order.map(k => '<button data-case="' + k + '" aria-selected="' + (k === tel.active) + '">案件 ' + k.slice(0, 4) + (tel.cases[k].sent ? '（已送出）' : '') + '</button>').join('') + '</div>';
+  if(tel.order.length > 1) html += '<div class="seg cases">' + tel.order.map(k => '<button data-case="' + k + '" aria-selected="' + (k === tel.active) + '">案件 ' + esc(caseCode(tel.cases[k])) + (tel.cases[k].sent ? '（已送出）' : '') + '</button>').join('') + '</div>';
   if(!cs){
     html += '<div class="panel empty"><h2 class="q">尚未帶入任何案件</h2><p>可以先到「客戶申報」完成一筆申請，在完成頁按「以示範方式帶入行員端」，或直接輸入客戶的預填代號。</p><div class="row"><button class="btn" id="tocust">前往客戶申報</button></div></div><div class="fxslot" data-up="1">' + fxBarHtml(true) + '</div>';
   } else if(cs.multi){
@@ -5398,7 +5442,7 @@ function renderTeller(){
     const changed = cs.final !== (base.dc || '');
     const ntd = Math.round((+f.amt || 0) * (+cs.rate || 0));
     const bk = boardKind(f.cur, f.pay, dd), bRate = boardRate(f.cur, f.pay, dd);
-    html += '<div class="fxslot" data-up="1">' + fxBarHtml(true) + '</div><div class="tcase"><div class="panel"><p class="step">案件 ' + esc(cs.k) + txLine(f) + '</p><h2 class="q">' + esc(f.apName || f.apNameZh || '') + '　' + esc(money(f.cur, f.amt)) + '</h2>' +
+    html += '<div class="fxslot" data-up="1">' + fxBarHtml(true) + '</div><div class="tcase"><div class="panel"><p class="step">案件 ' + esc(caseCode(cs)) + txLine(f) + '</p><h2 class="q">' + esc(f.apName || f.apNameZh || '') + '　' + esc(money(f.cur, f.amt)) + '</h2>' +
       '<div class="docstat">' + (dd === 'in' && !A ? '' : '<span class="badge ' + (A ? 'pass' : 'fx') + '">' + mainName + '：' + (A ? '已帶入' : '待帶入') + '</span>') + (base.x || D ? '<span class="badge ' + (D ? 'pass' : 'fx') + '">外匯收支或交易申報書：' + (D ? '已帶入' : '待帶入（代號 ' + fmtCode(A ? A.x : '') + '）') + '</span>' : '') + '</div>' +
       (needX ? '<p class="small">本案還有一份文件，請輸入代號或掃描另一個 QR Code 一併帶入。</p>' : '') +
       (reasons.length ? needBox(reasons) : '') +
@@ -5466,7 +5510,7 @@ function telMultiHtml(cs){
   }).join('');
   const allFinal = cs.parts.every(x => x.final);
   const pseudo = {t:hasD ? 'D' : '', x:'', d:b.d, dc:b.parts.some(x => x.dc === '310') ? '310' : ''};
-  return '<div class="fxslot" data-up="1">' + fxBarHtml(true) + '</div><div class="tcase"><div class="panel"><p class="step">案件 ' + esc(cs.k) + txLine(f) + '</p><h2 class="q">' + esc(f.apName || f.apNameZh || '') + '　' + esc(money(f.cur, f.amt)) + '</h2>' +
+  return '<div class="fxslot" data-up="1">' + fxBarHtml(true) + '</div><div class="tcase"><div class="panel"><p class="step">案件 ' + esc(caseCode(cs)) + txLine(f) + '</p><h2 class="q">' + esc(f.apName || f.apNameZh || '') + '　' + esc(money(f.cur, f.amt)) + '</h2>' +
     '<div class="docstat"><span class="badge pass">共 ' + n + ' 種用途：' + (dd === 'in' ? n + ' 筆申報' : n + ' 張匯出匯款申請書已帶入') + '</span>' + (hasD ? '<span class="badge pass">外匯收支或交易申報書：已帶入（列 ' + n + ' 種性質）</span>' : '') + '</div>' +
     (reasons.length ? needBox(reasons) : '') +
     parts +
@@ -5663,19 +5707,23 @@ const TEAM = [['114ZB1081','鄭郁瀠'],['114ZB1108','李冠霖'],['114ZB1109','
 /* 封面動畫用程式播放（不受手機「減少動態效果」影響），等頁面載入完成且畫面可見才開始 */
 function coverStart(el){
   if(!el || typeof el.animate !== 'function') return;
-  const E = 'cubic-bezier(.2,.7,.2,1)';
+  const E = 'cubic-bezier(.2,.7,.2,1)', B = 'cubic-bezier(.3,1.5,.5,1)';
   const up = [{opacity:0, transform:'translateY(16px)'}, {opacity:1, transform:'none'}];
   const fade = [{opacity:0}, {opacity:1}];
   const q = s => Array.from(el.querySelectorAll(s));
   const plan = [
-    ['.cv-school', up, 800, 0, E], ['.cv-title', up, 800, 120, E], ['.cv-wheel', up, 800, 200, E],
-    ['.cv-roll', [{transform:'translateY(-1078px)'}, {transform:'translateY(-22px)'}], 2100, 350, 'cubic-bezier(.3,.05,.12,1)'],
-    ['.cv-sel', [{transform:'scale(1)'}, {transform:'scale(1.08)'}, {transform:'scale(1)'}], 500, 2400, 'cubic-bezier(.2,.8,.3,1.4)'],
-    ['.cv-go', up, 600, 2600, E], ['.cv-fine', fade, 600, 2800, 'ease'], ['.cv-fx', fade, 1400, 300, 'ease']
+    ['.cv-school', up, 800, 0, E],
+    ['.cv-env', [{opacity:0, transform:'translateY(30px)'}, {opacity:1, transform:'none'}], 700, 100, E],
+    ['.cv-stamp', [{opacity:0, transform:'scale(1.8) rotate(-10deg)'}, {opacity:1, transform:'rotate(4deg)'}], 450, 500, B],
+    ['.cv-pm', [{opacity:0, transform:'rotate(-12deg) scale(1.4)'}, {opacity:1, transform:'rotate(-12deg)'}], 300, 850, 'ease-out'],
+    ['.cv-flw', [{zIndex:4}, {zIndex:4, offset:.49}, {zIndex:1, offset:.5}, {zIndex:1}], 700, 450, 'linear'],
+    ['.cv-flr', [{transform:'rotateX(0deg)'}, {transform:'rotateX(180deg)'}], 700, 450, 'ease-in-out'],
+    ['.cv-letter', [{transform:'none'}, {transform:'translateY(-104em)'}], 1000, 1050, 'cubic-bezier(.2,.8,.2,1)'],
+    ['.cv-go', up, 600, 2300, E], ['.cv-fine', fade, 600, 2400, 'ease']
   ];
   const anims = [];
   plan.forEach(([s, k, d, delay, easing]) => q(s).forEach(n => anims.push(n.animate(k, {duration:d, delay, easing, fill:'both'}))));
-  q('.cv-card').forEach((n, i) => anims.push(n.animate(up, {duration:600, delay:1900 + i * 120, easing:E, fill:'both'})));
+  q('.cv-mem').forEach((n, i) => anims.push(n.animate([{opacity:0, transform:'scale(1.45) rotate(-6deg)'}, {opacity:1, transform:'none'}], {duration:450, delay:1800 + i * 120, easing:B, fill:'both'})));
   anims.forEach(a => a.pause());
   let done = false;
   const go = () => {
@@ -5693,11 +5741,14 @@ function coverStart(el){
 function renderCover(){
   document.getElementById('appbar').innerHTML = '';
   view.innerHTML = '<div class="cover">' +
-    '<span class="cv-fx" aria-hidden="true">FX</span>' +
     '<p class="cv-school">國立政治大學國際金融學院</p>' +
-    '<div class="cv-main"><h1 class="cv-title">From<br>Self-Selected<br>Codes to<br><span>Reliable</span><br>FX Purpose<br>Data</h1>' +
-      '<div class="cv-wheel" role="img" aria-label="分類代碼滾輪停在 19D"><div class="cv-sel"></div><div class="cv-roll">' + COVER_CODES.map(c => '<div' + (c === '19D' ? ' class="on"' : '') + '>' + c + '</div>').join('') + '</div><div class="cv-fade"></div></div></div>' +
-    '<div class="cv-team">' + TEAM.map(m => '<div class="cv-card"><b>' + m[1] + '</b><span>' + m[0] + '</span></div>').join('') + '</div>' +
+    '<div class="cv-mid"><div class="cv-env" role="img" aria-label="航空信封裡抽出 DeclarEZ 卡片">' +
+      '<div class="cv-back"></div>' +
+      '<div class="cv-cw"><div class="cv-letter"><i></i><h1 class="cv-name">Declar<span>EZ</span></h1><small>FX REMITTANCE</small></div></div>' +
+      '<div class="cv-fw"><div class="cv-front"></div><div class="cv-pm"><span>TAIPEI<br>2026</span></div><div class="cv-stamp"><b>EZ</b><small>NT$</small></div></div>' +
+      '<div class="cv-flw"><div class="cv-flr"><div class="cv-flap"></div></div></div>' +
+    '</div>' +
+    '<div class="cv-team">' + TEAM.map(m => '<div class="cv-mem"><div class="cv-perf"><div><b>' + m[1] + '</b><span>' + m[0] + '</span></div></div></div>').join('') + '</div></div>' +
     '<button class="cv-go" id="cvGo"><span>點擊進入</span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>' +
     '<p class="cv-fine">示範用 APP・所有資料皆為虛構・版本 ' + APP_VER + '</p></div>';
   view.querySelector('#cvGo').addEventListener('click', () => show('home'));
@@ -6029,7 +6080,7 @@ function appTelMulti(cs){
       '<details class="ans"><summary>第 ' + (i + 1) + ' 種用途的作答紀錄</summary><div class="tablewrap"><table><tbody>' + ansList(x.ans) + '</tbody></table></div></details></div>';
   }).join('');
   const allFinal = cs.parts.every(x => x.final);
-  view.innerHTML = '<p class="eyebrow">案件 ' + esc(fmtCode(cs.k)) + esc(txLine(f)) + '</p><h1 class="hq">' + esc(f.apNameZh || f.apName || '') + '</h1><p class="hsub">' + esc(money(f.cur, f.amt)) + '・共 ' + n + ' 種用途（' + n + ' ' + unit + (dd === 'in' ? '申報' : '申請書') + (hasD ? '＋申報書' : '') + '）</p>' +
+  view.innerHTML = '<p class="eyebrow">案件 ' + esc(caseCode(cs)) + esc(txLine(f)) + '</p><h1 class="hq">' + esc(f.apNameZh || f.apName || '') + '</h1><p class="hsub">' + esc(money(f.cur, f.amt)) + '・共 ' + n + ' 種用途（' + n + ' ' + unit + (dd === 'in' ? '申報' : '申請書') + (hasD ? '＋申報書' : '') + '）</p>' +
     (reasons.length ? needBox(reasons) : '') + parts +
     '<div class="tcard"><div class="fld"><label class="f" for="trate">匯率</label><input id="trate" type="number" inputmode="decimal" step="0.0001" min="0" value="' + esc(cs.rate) + '"><p class="fh" id="trateh">' + esc(rateHint(cs, f)) + '</p></div>' +
       '<div class="fld"><p class="f">' + (f.pay === 'twd' ? '新臺幣金額（合計）' : '等值新臺幣（合計）') + '</p><p class="tv" id="tntd">' + ntdText(f, ntd) + '</p></div><div id="tthr">' + thrHtml(pseudo, f, ntd) + '</div>' +
@@ -6065,7 +6116,7 @@ function telCase(cs){
   const opts = '<option value="">請選擇分類</option>' + groupsFor(dd).map(g => '<optgroup label="' + g[0] + '">' + g[1].map(k => '<option value="' + k + '"' + (cs.final === k ? ' selected' : '') + '>' + k + ' ' + esc(codeName(k, dd)) + '</option>').join('') + '</optgroup>').join('');
   const changed = cs.final !== (base.dc || ''), ntd = Math.round((+f.amt || 0) * (+cs.rate || 0)), needX = base.x && !(base.t === 'D' ? A : D);
   const docs = ['A','B','D'].filter(t => cs[t]);
-  view.innerHTML = '<p class="eyebrow">案件 ' + esc(fmtCode(cs.k)) + esc(txLine(f)) + '</p><h1 class="hq">' + esc(f.apNameZh || f.apName || '') + '</h1><p class="hsub">' + esc(money(f.cur, f.amt)) + '・' + esc(docName(base)) + '</p>' + (dd === 'in' ? '<div class="note1">' + IN_NOTE + '</div>' : '') +
+  view.innerHTML = '<p class="eyebrow">案件 ' + esc(caseCode(cs)) + esc(txLine(f)) + '</p><h1 class="hq">' + esc(f.apNameZh || f.apName || '') + '</h1><p class="hsub">' + esc(money(f.cur, f.amt)) + '・' + esc(docName(base)) + '</p>' + (dd === 'in' ? '<div class="note1">' + IN_NOTE + '</div>' : '') +
     '<div class="tcard"><div class="pills"><span class="pill">申報 ' + esc(base.dc || '待確認') + '</span><span class="pill">推導 ' + esc(base.m || '無法唯一推導') + '</span><span class="pill ' + (same ? 'ok' : 'warn') + '">' + (same ? '一致' : '需確認') + '</span></div>' +
       (reasons.length ? needBox(reasons) : '') +
       (needX ? '<div class="note1">本案還有一份文件，請回上一頁輸入另一組代號或掃描另一個 QR Code。</div>' : '') +
@@ -6317,7 +6368,7 @@ document.querySelectorAll('.hero [data-go]').forEach(b => b.addEventListener('cl
   const openBig = kind => {
     const app = kind === 'app', url = app ? appQrImg : siteQr;
     const ov = document.createElement('div'); ov.className = 'qrbig';
-    ov.innerHTML = '<div class="qb" role="dialog" aria-modal="true" aria-labelledby="qbT">' + (url ? '<img src="' + url + '" alt="' + (app ? '開啟外匯申報 APP' : '開啟本網頁') + '的 QR Code">' : '') +
+    ov.innerHTML = '<div class="qb" role="dialog" aria-modal="true" aria-labelledby="qbT">' + (url ? '<img src="' + url + '" alt="' + (app ? '開啟 DeclarEZ APP' : '開啟本網頁') + '的 QR Code">' : '') +
       '<div class="qt">' + (app
         ? '<p class="k">現場一起操作</p><h2 id="qbT">用手機掃描，打開 APP</h2><p>回答幾個白話問題，產生你的申請書與 QR Code。</p><p class="u">' + short(APP_URL) + '</p>' +
           '<div class="qact"><a class="btn qgo" href="' + APP_URL + '" target="_blank" rel="noopener">直接開啟 APP<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="btn ghost" data-x>關閉</button></div>'
