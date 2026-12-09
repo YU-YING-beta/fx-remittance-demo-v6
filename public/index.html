@@ -2210,7 +2210,7 @@ function custSlip(){
   const r = derive(cust.a), sure = isSure(r.code), canForm = formable(cust.a);
   const slip = '<div class="slip"><dl>' +
     '<dt>分類代碼</dt><dd><span class="bigcode">' + esc(sure ? r.code : '待確認') + '</span></dd>' +
-    '<dt>名稱</dt><dd>' + esc(sure ? r.name : (r.code ? '候選：' + r.code + '　' + r.name : r.name)) + '</dd>' +
+    '<dt>名稱</dt><dd>' + esc(sure ? r.name : (/\d/.test(r.code || '') ? '候選：' + r.code + '　' + r.name : r.name)) + '</dd>' +
     (r.notes.length ? '<dt>提醒</dt><dd>' + r.notes.map(esc).join('<br>') + '</dd>' : '') +
     (sure ? '' : '<dt>說明</dt><dd>這筆交易需要行員協助確認分類。你仍可先填寫其他資料，臨櫃時由行員確認。</dd>') +
     '</dl></div>' + researchPanel(r);

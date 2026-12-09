@@ -1065,20 +1065,24 @@ html{background:#F4F6FA}
 .cover .cv-school{color:#3E4C63}
 .cover{padding-top:calc(26px + env(safe-area-inset-top,0px))}
 .cv-mid{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 0 24px}
-.cv-env{--stripe:repeating-linear-gradient(-45deg,#0B1F3A 0 7em,#fff 7em 12em,#D4A93C 12em 19em,#fff 19em 24em);position:relative;flex:none;font-size:1.25px;font-size:max(.9px,min(calc((100vw - 52px) / 232),calc((100vh - 412px) / 244),1.5px));font-size:max(.9px,min(calc((100vw - 52px) / 232),calc((100svh - 412px) / 244),1.5px));width:232em;height:140em;margin:104em auto 0;filter:drop-shadow(0 16px 22px rgba(11,31,58,.16))}
-.cv-back{position:absolute;inset:0;border-radius:8em;background:#E4E9F1}
-.cv-cw{position:absolute;left:0;right:0;bottom:0;top:-420em;overflow:hidden;z-index:2;border-radius:0 0 8em 8em}
-.cv-letter{position:absolute;left:12em;right:12em;top:428em;height:150em;background:#fff;border-radius:7em;box-shadow:0 10px 24px -14px rgba(11,31,58,.5);padding:14em 12em;text-align:center}
+.cv-env{--stripe:repeating-linear-gradient(-45deg,#0B1F3A 0 7em,#fff 7em 12em,#D4A93C 12em 19em,#fff 19em 24em);position:relative;flex:none;font-size:1.25px;font-size:max(.9px,min(calc((100vw - 52px) / 232),calc((100vh - 412px) / 244),1.5px));font-size:max(.9px,min(calc((100vw - 52px) / 232),calc((100svh - 412px) / 244),1.5px));width:232em;height:140em;margin:104em auto 0}
+.cv-back{position:absolute;inset:0;border-radius:8em;background:#E4E9F1;box-shadow:0 16px 22px -6px rgba(11,31,58,.18)}
+.cv-cw{position:absolute;left:0;right:0;bottom:0;top:-120em;overflow:hidden;z-index:2;border-radius:0 0 8em 8em}
+.cv-letter{position:absolute;left:12em;right:12em;top:128em;height:200em;background:#fff;border-radius:7em;box-shadow:0 10px 24px -14px rgba(11,31,58,.5);padding:14em 12em;text-align:center}
 .cv-letter i{display:block;width:34em;height:3em;border-radius:2em;background:#D4A93C;margin:0 auto 12em}
 .cv-name{margin:0;font-size:30em;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#0B1F3A}
 .cv-name span{color:#B8892A}
 .cv-letter small{display:block;margin-top:.7em;font-size:8.5em;letter-spacing:.22em;color:#8793A6;font-weight:600}
 .cv-fw{position:absolute;inset:0;z-index:3}
 .cv-front,.cv-flap{border:6em solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--stripe) border-box}
-.cv-front{position:absolute;inset:0;border-radius:8em;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
-.cv-flw{position:absolute;left:0;right:0;top:0;height:84em;z-index:4;perspective:700px}
-.cv-flr{position:absolute;inset:0;transform-origin:top}
-.cv-flap{position:absolute;inset:0;border-bottom:0;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8em 8em 0 0}
+.cv-front{position:absolute;inset:0;border-radius:8em;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,#E7ECF3 0,#F7F9FB 46%,#fff 70%) padding-box,var(--stripe) border-box}
+.cv-vline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cv-vline path{fill:none;stroke:rgba(11,31,58,.16);stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cv-flw{position:absolute;left:0;right:0;top:0;height:84em;z-index:4}
+.cv-flw.open{z-index:1}
+.cv-flr{position:absolute;inset:0;transform-origin:50% 0}
+.cv-flw.open .cv-flr{transform:scaleY(0)}
+.cv-flap{position:absolute;inset:0;border-bottom:0;background:linear-gradient(180deg,#fff 30%,#E9EEF5) padding-box,var(--stripe) border-box;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8em 8em 0 0}
 .cv-stamp{position:absolute;right:16em;bottom:16em;width:36em;height:42em;padding:3em;background:#D4A93C;color:#0B1F3A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;box-shadow:inset 0 0 0 6em #fff,inset 0 0 0 7em rgba(11,31,58,.25);-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.2em at 3em 3em,transparent 96%,#000) -3em -3em/6em 6em;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.2em at 3em 3em,transparent 96%,#000) -3em -3em/6em 6em;transform:rotate(4deg)}
 .cv-stamp b{font-size:13em}.cv-stamp small{font-size:6em;font-weight:700;margin-top:.5em}
 .cv-pm{position:absolute;right:38em;bottom:22em;width:46em;height:46em;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(11,31,58,.55);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg)}
@@ -4498,7 +4502,7 @@ function custSlip(){
   const r = derive(cust.a), sure = isSure(r.code), canForm = formable(cust.a);
   const slip = '<div class="slip"><dl>' +
     '<dt>分類代碼</dt><dd><span class="bigcode">' + esc(sure ? r.code : '待確認') + '</span></dd>' +
-    '<dt>名稱</dt><dd>' + esc(sure ? r.name : (r.code ? '候選：' + r.code + '　' + r.name : r.name)) + '</dd>' +
+    '<dt>名稱</dt><dd>' + esc(sure ? r.name : (/\d/.test(r.code || '') ? '候選：' + r.code + '　' + r.name : r.name)) + '</dd>' +
     (r.notes.length ? '<dt>提醒</dt><dd>' + r.notes.map(esc).join('<br>') + '</dd>' : '') +
     (sure ? '' : '<dt>說明</dt><dd>這筆交易需要行員協助確認分類。你仍可先填寫其他資料，臨櫃時由行員確認。</dd>') +
     '</dl></div>' + researchPanel(r);
@@ -5711,11 +5715,13 @@ function coverStart(el){
   const q = s => Array.from(el.querySelectorAll(s));
   const plan = [
     ['.cv-school', up, 800, 0, E],
-    ['.cv-env', [{opacity:0, transform:'translateY(30px)'}, {opacity:1, transform:'none'}], 700, 100, E],
+    ['.cv-back, .cv-front, .cv-vline, .cv-flap', [{opacity:0, transform:'translateY(30em)'}, {opacity:1, transform:'none'}], 700, 100, E],
+    ['.cv-cw', [{transform:'translateY(30em)'}, {transform:'none'}], 700, 100, E],
+    ['.cv-letter', [{opacity:0}, {opacity:1}], 120, 760, 'linear'],
     ['.cv-stamp', [{opacity:0, transform:'scale(1.8) rotate(-10deg)'}, {opacity:1, transform:'rotate(4deg)'}], 450, 500, B],
     ['.cv-pm', [{opacity:0, transform:'rotate(-12deg) scale(1.4)'}, {opacity:1, transform:'rotate(-12deg)'}], 300, 850, 'ease-out'],
-    ['.cv-flw', [{zIndex:4}, {zIndex:4, offset:.49}, {zIndex:1, offset:.5}, {zIndex:1}], 700, 450, 'linear'],
-    ['.cv-flr', [{transform:'rotateX(0deg)'}, {transform:'rotateX(180deg)'}], 700, 450, 'ease-in-out'],
+    ['.cv-flw.shut .cv-flr', [{transform:'scaleY(1)'}, {transform:'scaleY(0)'}], 350, 450, 'ease-in'],
+    ['.cv-flw.open .cv-flr', [{transform:'scaleY(0)'}, {transform:'scaleY(-1)'}], 350, 800, 'ease-out'],
     ['.cv-letter', [{transform:'none'}, {transform:'translateY(-104em)'}], 1000, 1050, 'cubic-bezier(.2,.8,.2,1)'],
     ['.cv-go', up, 600, 2300, E], ['.cv-fine', fade, 600, 2400, 'ease']
   ];
@@ -5743,8 +5749,9 @@ function renderCover(){
     '<div class="cv-mid"><div class="cv-env" role="img" aria-label="航空信封裡抽出 DeclarEZ 卡片">' +
       '<div class="cv-back"></div>' +
       '<div class="cv-cw"><div class="cv-letter"><i></i><h1 class="cv-name">Declar<span>EZ</span></h1><small>FX REMITTANCE</small></div></div>' +
-      '<div class="cv-fw"><div class="cv-front"></div><div class="cv-pm"><span>TAIPEI<br>2026</span></div><div class="cv-stamp"><b>EZ</b><small>NT$</small></div></div>' +
-      '<div class="cv-flw"><div class="cv-flr"><div class="cv-flap"></div></div></div>' +
+      '<div class="cv-fw"><div class="cv-front"></div><svg class="cv-vline" viewBox="0 0 232 140" preserveAspectRatio="none" aria-hidden="true"><path d="M5 4 L116 81 L227 4"></path></svg><div class="cv-pm"><span>TAIPEI<br>2026</span></div><div class="cv-stamp"><b>EZ</b><small>NT$</small></div></div>' +
+      '<div class="cv-flw shut"><div class="cv-flr"><div class="cv-flap"></div></div></div>' +
+      '<div class="cv-flw open"><div class="cv-flr"><div class="cv-flap"></div></div></div>' +
     '</div>' +
     '<div class="cv-team">' + TEAM.map(m => '<div class="cv-mem"><div class="cv-perf"><div><b>' + m[1] + '</b><span>' + m[0] + '</span></div></div></div>').join('') + '</div></div>' +
     '<button class="cv-go" id="cvGo"><span>點擊進入</span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>' +
@@ -5830,7 +5837,7 @@ function custSlip(){
   appBackFn = () => { cust.stage = 'q'; const p = cust.hist.pop(); delete cust.a[p]; renderCustomer(); };
   bar('上一題', '分類結果');
   view.innerHTML = prog(APP_TOTAL) + '<h1 class="hq">分類結果</h1>' +
-    '<div class="codecard"><div class="cc-top"><span class="cc-k">' + (cust.a.dir === 'in' ? '匯入' : '匯出') + '匯款分類</span>' + (sure ? '<span class="badge">可唯一推導</span>' : '<span class="badge warn">需行員確認</span>') + '</div><span class="cc-code">' + esc(sure ? r.code : '待確認') + '</span><span class="cc-name">' + esc(sure ? r.name : (r.code ? '候選：' + r.code + '　' + r.name : r.name)) + '</span></div>' +
+    '<div class="codecard"><div class="cc-top"><span class="cc-k">' + (cust.a.dir === 'in' ? '匯入' : '匯出') + '匯款分類</span>' + (sure ? '' : '<span class="badge warn">需行員確認</span>') + '</div><span class="cc-code">' + esc(sure ? r.code : '待確認') + '</span><span class="cc-name">' + esc(sure ? r.name : (/\d/.test(r.code || '') ? '候選：' + r.code + '　' + r.name : r.name)) + '</span></div>' +
     (r.notes.length ? '<div class="note1">' + r.notes.map(esc).join('<br>') + '</div>' : '') +
     (sure ? '' : '<div class="note1 warn">這筆交易需要行員協助確認分類，你仍可先填寫其他資料。</div>') +
     (canForm ? '<div class="appnav cta"><button class="link" id="restart">重新作答</button><button class="btn" id="toform">' + (cust.a.dir === 'in' ? '下一步：填寫匯入款資料' : '下一步：選擇銀行') + '</button></div>'
@@ -6318,8 +6325,6 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
 /* ---------- PWA：只在正式網站註冊離線快取（Claude 版不註冊） ---------- */
 if('serviceWorker' in navigator && location.protocol === 'https:' && !(window.claude && typeof window.claude.use === 'function')){
   window.addEventListener('load', () => {
-    const had = !!navigator.serviceWorker.controller; let done = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if(had && !done){ done = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(r => { try{ r.update(); }catch(e){} }).catch(() => {});
   });
 }
