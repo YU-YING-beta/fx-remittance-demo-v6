@@ -361,6 +361,7 @@ a.tile{text-decoration:none}
 .fld .en{font-weight:400;color:var(--ink2);font-size:13px;margin-left:8px}
 .fld .optl{font-weight:500;color:var(--ink2);font-size:12px;margin-left:8px;border:1px solid var(--rule);border-radius:6px;padding:0 6px}
 .fh{font-size:13px;color:var(--ink2);margin:6px 0 0;line-height:1.5}
+.fh.clsw{color:#B25E00;font-weight:600}
 .fw{font-size:13px;color:var(--mid);margin:6px 0 0}
 .fe{font-size:13px;color:var(--seal);margin:6px 0 0;font-weight:500}
 .fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--seal);box-shadow:0 0 0 1px var(--seal)}
@@ -4823,6 +4824,7 @@ const docId = p => p.id || p.t;
 const docLabel = p => docName(p) + (p.of ? '（第 ' + p.part + ' 張）' : '');
 const BELL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6 6 0 0 0-6 6v4.2l-1.7 3c-.4.7.1 1.5.9 1.5h13.6c.8 0 1.3-.8.9-1.5l-1.7-3V8.5a6 6 0 0 0-6-6Zm-2.6 16.2a2.6 2.6 0 0 0 5.2 0Z"/></svg>';
 const note2 = (title, body, extra, attrs) => '<div class="note2" role="note"' + (attrs || '') + '><span class="ap">' + BELL + '</span><div><p class="nt">' + title + '</p>' + (body ? '<div class="nb">' + body + '</div>' : '') + (extra || '') + '</div></div>';
+const clsHint = (dc, m, fin, dd) => (research && (m || '') !== (dc || '')) ? '<p class="fh">客戶申報 ' + esc(dc || '待確認') + '｜作答推導 ' + esc(m || '無法唯一推導') + '</p>' : !dc ? '<p class="fh clsw">系統無法唯一判斷分類，請依作答紀錄選擇</p>' : fin !== dc ? '<p class="fh">原分類 ' + esc(dc + ' ' + codeName(dc, dd)) + '（依客戶作答推導）</p>' : '<p class="fh">依客戶作答推導</p>';
 const needBox = rs => '<details class="tneed" open><summary><span class="ap">' + BELL + '</span><span class="pill">' + rs.length + '</span>項需確認<span class="chev" aria-hidden="true"></span></summary><ul>' + rs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></details>';
 const reasonList = rs => rs.length === 1 ? esc(rs[0]) : '<ul>' + rs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
 const parseAns = s => { const a = {}; String(s || '').split(';').forEach(p => { const i = p.indexOf('='); if(i > 0) a[p.slice(0, i)] = p.slice(i + 1); }); return a; };
@@ -5447,9 +5449,7 @@ function renderTeller(){
       (needX ? '<p class="small">本案還有一份文件，請輸入代號或掃描另一個 QR Code 一併帶入。</p>' : '') +
       (reasons.length ? needBox(reasons) : '') +
       '<div class="grid2 tgrid">' +
-        '<div class="fld"><p class="f">客戶申報分類（' + (dd === 'in' ? '匯入' : '匯出') + '）</p><p class="tv"><span class="code">' + esc(base.dc || '待確認') + '</span> ' + esc(base.dc ? codeName(base.dc, dd) : '') + '</p></div>' +
-        '<div class="fld"><p class="f">作答推導分類</p><p class="tv"><span class="code">' + esc(base.m || '無法唯一推導') + '</span> ' + esc(base.m ? codeName(base.m, dd) : '') + '</p></div>' +
-        '<div class="fld wide"><label class="f" for="tfinal">確認分類</label><select id="tfinal">' + opts + '</select></div>' +
+        '<div class="fld wide"><label class="f" for="tfinal">確認分類（' + (dd === 'in' ? '匯入' : '匯出') + '）</label><select id="tfinal">' + opts + '</select>' + clsHint(base.dc, base.m, cs.final, dd) + '</div>' +
         (changed ? '<div class="fld wide"><label class="f" for="treason">更正原因</label><input id="treason" type="text" value="' + esc(cs.reason) + '" placeholder="例如：客戶補充說明為顧問服務，非軟體授權"><p class="fh">更正原因會連同客戶作答紀錄保存，可回頭檢討哪些題目最常被更正</p></div>' : '') +
         '<div class="fld"><label class="f" for="trate">匯率</label><input id="trate" type="number" step="0.0001" min="0" value="' + esc(cs.rate) + '"><p class="fh" id="trateh">' + esc(rateHint(cs, f)) + '</p></div>' +
         '<div class="fld"><p class="f">' + (f.pay === 'twd' ? '新臺幣金額' : '等值新臺幣') + '</p><p class="tv" id="tntd">' + ntdText(f, ntd) + '</p></div>' +
@@ -5502,9 +5502,7 @@ function telMultiHtml(cs){
     const st = cs.parts[i], changed = st.final !== (x.dc || '');
     const opts = '<option value="">請選擇分類</option>' + groupsFor(dd).map(g => '<optgroup label="' + g[0] + '">' + g[1].map(k => '<option value="' + k + '"' + (st.final === k ? ' selected' : '') + '>' + k + ' ' + esc(codeName(k, dd)) + '</option>').join('') + '</optgroup>').join('');
     return '<div class="tpart"><p class="step">第 ' + (i + 1) + ' ' + unit + '｜' + esc(money(f.cur, x.amt)) + (hasD && cs.memoNo ? '｜水單 ' + esc(cs.memoNo + '-' + (i + 1)) : '') + '</p><div class="grid2 tgrid">' +
-      '<div class="fld"><p class="f">客戶申報分類</p><p class="tv"><span class="code">' + esc(x.dc || '待確認') + '</span> ' + esc(x.dc ? codeName(x.dc, dd) : '') + '</p></div>' +
-      '<div class="fld"><p class="f">作答推導分類</p><p class="tv"><span class="code">' + esc(x.m || '無法唯一推導') + '</span> ' + esc(x.m ? codeName(x.m, dd) : '') + '</p></div>' +
-      '<div class="fld wide"><label class="f" for="tfinal' + i + '">確認分類</label><select id="tfinal' + i + '" data-tfinal="' + i + '">' + opts + '</select></div>' +
+      '<div class="fld wide"><label class="f" for="tfinal' + i + '">確認分類</label><select id="tfinal' + i + '" data-tfinal="' + i + '">' + opts + '</select>' + clsHint(x.dc, x.m, st.final, dd) + '</div>' +
       (changed ? '<div class="fld wide"><label class="f" for="treason' + i + '">更正原因</label><input id="treason' + i + '" data-treason="' + i + '" type="text" value="' + esc(st.reason) + '" placeholder="例如：客戶補充說明這部分是借款利息，不是股利"></div>' : '') +
       '</div><details class="ans"><summary>第 ' + (i + 1) + ' 種用途的作答紀錄（' + Object.keys(parseAns(x.ans)).filter(k => Q[k]).length + ' 題）</summary><div class="tablewrap"><table><tbody>' + ansList(x.ans) + '</tbody></table></div></details></div>';
   }).join('');
@@ -6071,11 +6069,10 @@ function appTelMulti(cs){
   const reasons = uniq(b.parts.flatMap(x => derive(Object.assign(parseAns(x.ans), {amount:flag})).reasons).filter(x => x !== TEL_TIER_SKIP));
   const pseudo = {t:hasD ? 'D' : '', x:'', d:b.d, dc:b.parts.some(x => x.dc === '310') ? '310' : ''};
   const parts = b.parts.map((x, i) => {
-    const st = cs.parts[i], changed = st.final !== (x.dc || ''), same = (x.m || '') === (x.dc || '') && !!x.dc;
+    const st = cs.parts[i], changed = st.final !== (x.dc || '');
     const opts = '<option value="">請選擇分類</option>' + groupsFor(dd).map(g => '<optgroup label="' + g[0] + '">' + g[1].map(k => '<option value="' + k + '"' + (st.final === k ? ' selected' : '') + '>' + k + ' ' + esc(codeName(k, dd)) + '</option>').join('') + '</optgroup>').join('');
     return '<div class="tcard"><p class="eyebrow" style="margin:0 0 8px">第 ' + (i + 1) + ' ' + unit + '・' + esc(money(f.cur, x.amt)) + (hasD && cs.memoNo ? '・水單 ' + esc(cs.memoNo + '-' + (i + 1)) : '') + '</p>' +
-      '<div class="pills"><span class="pill">申報 ' + esc(x.dc || '待確認') + '</span><span class="pill">推導 ' + esc(x.m || '無法唯一推導') + '</span><span class="pill ' + (same ? 'ok' : 'warn') + '">' + (same ? '一致' : '需確認') + '</span></div>' +
-      '<div class="fld"><label class="f" for="tfinal' + i + '">確認分類</label><select id="tfinal' + i + '" data-tfinal="' + i + '">' + opts + '</select></div>' +
+      '<div class="fld"><label class="f" for="tfinal' + i + '">確認分類</label><select id="tfinal' + i + '" data-tfinal="' + i + '">' + opts + '</select>' + clsHint(x.dc, x.m, st.final, dd) + '</div>' +
       (changed ? '<div class="fld"><label class="f" for="treason' + i + '">更正原因</label><input id="treason' + i + '" data-treason="' + i + '" type="text" value="' + esc(st.reason) + '" placeholder="例如：客戶補充說明這部分是借款利息"></div>' : '') +
       '<details class="ans"><summary>第 ' + (i + 1) + ' 種用途的作答紀錄</summary><div class="tablewrap"><table><tbody>' + ansList(x.ans) + '</tbody></table></div></details></div>';
   }).join('');
@@ -6112,15 +6109,15 @@ function telCase(cs){
   appBackFn = () => { tel.active = null; tel.msg = ''; renderTeller(); };
   bar('案件列表', '核對案件');
   const a = parseAns(base.ans); a.amount = f.pay === 'twd' && conv({dir:dd, src:f.pay, cur:f.cur, amt:f.amt}).usd >= (base.w === 'company' ? 1e6 : 5e5) ? 'yes' : 'no';
-  const r = derive(a), reasons = r.reasons.filter(x => x !== TEL_TIER_SKIP), same = (base.m || '') === (base.dc || '') && !!base.dc;
+  const r = derive(a), reasons = r.reasons.filter(x => x !== TEL_TIER_SKIP);
   const opts = '<option value="">請選擇分類</option>' + groupsFor(dd).map(g => '<optgroup label="' + g[0] + '">' + g[1].map(k => '<option value="' + k + '"' + (cs.final === k ? ' selected' : '') + '>' + k + ' ' + esc(codeName(k, dd)) + '</option>').join('') + '</optgroup>').join('');
   const changed = cs.final !== (base.dc || ''), ntd = Math.round((+f.amt || 0) * (+cs.rate || 0)), needX = base.x && !(base.t === 'D' ? A : D);
   const docs = ['A','B','D'].filter(t => cs[t]);
   view.innerHTML = '<p class="eyebrow">案件 ' + esc(caseCode(cs)) + esc(txLine(f)) + '</p><h1 class="hq">' + esc(f.apNameZh || f.apName || '') + '</h1><p class="hsub">' + esc(money(f.cur, f.amt)) + '・' + esc(docName(base)) + '</p>' + (dd === 'in' ? '<div class="note1">' + IN_NOTE + '</div>' : '') +
-    '<div class="tcard"><div class="pills"><span class="pill">申報 ' + esc(base.dc || '待確認') + '</span><span class="pill">推導 ' + esc(base.m || '無法唯一推導') + '</span><span class="pill ' + (same ? 'ok' : 'warn') + '">' + (same ? '一致' : '需確認') + '</span></div>' +
+    '<div class="tcard">' +
       (reasons.length ? needBox(reasons) : '') +
       (needX ? '<div class="note1">本案還有一份文件，請回上一頁輸入另一組代號或掃描另一個 QR Code。</div>' : '') +
-      '<div class="fld"><label class="f" for="tfinal">確認分類</label><select id="tfinal">' + opts + '</select></div>' +
+      '<div class="fld"><label class="f" for="tfinal">確認分類（' + (dd === 'in' ? '匯入' : '匯出') + '）</label><select id="tfinal">' + opts + '</select>' + clsHint(base.dc, base.m, cs.final, dd) + '</div>' +
       (changed ? '<div class="fld"><label class="f" for="treason">更正原因</label><input id="treason" type="text" value="' + esc(cs.reason) + '" placeholder="例如：客戶補充說明為顧問服務"></div>' : '') +
       '<div class="fld"><label class="f" for="trate">匯率</label><input id="trate" type="number" inputmode="decimal" step="0.0001" min="0" value="' + esc(cs.rate) + '"><p class="fh" id="trateh">' + esc(rateHint(cs, f)) + '</p></div>' +
       '<div class="fld"><p class="f">' + (f.pay === 'twd' ? '新臺幣金額' : '等值新臺幣') + '</p><p class="tv" id="tntd">' + ntdText(f, ntd) + '</p></div><div id="tthr">' + thrHtml(base, f, ntd, !!cs.D) + '</div>' +
